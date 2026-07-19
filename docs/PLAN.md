@@ -42,8 +42,10 @@ YC Fall 2026 application deadline: **July 27, 8pm PT** (submit July 25–26).
 ### Sprint 0 — now → July 27 (YC application week)
 - [x] Repo scaffold, §4 envelope schema (draft), deterministic checker,
       text report, CLI, 4 golden tests — DONE July 19
-- [ ] §6 lighting schema + checker (LPD limits, building-area method)
-- [ ] Excel deliverable (openpyxl), branded per report-tone rules
+- [x] §6 lighting schema + checker (LPD limits, building-area method) —
+      DONE July 19 (26 building types × 3 tiers, Tables 6-1/6-2/6-3)
+- [x] Excel deliverable (openpyxl), branded per report-tone rules —
+      DONE July 19 (`--xlsx` flag on the CLI)
 - [ ] One real building through the pipeline (Harshit sources drawings)
 - [ ] Screen-record pipeline run → YC demo field
 - [ ] Humans verify §4 values vs ECBC 2017 PDF (flip verified flags)

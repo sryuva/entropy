@@ -49,10 +49,11 @@ starting any task.
 ```
 schema/zones.json          39 cities → 5 climate zones (draft)
 schema/ecbc/envelope.json  §4 clauses, 3 tiers (ECBC/ECBC+/SuperECBC)
+schema/ecbc/lighting.json  §6 LPD limits, building area method (draft)
 engine/ingest/             IFC/DWG/PDF → Building model   (Sprint 1)
 engine/simulate/           eppy → EnergyPlus → EPI        (Sprint 1)
-engine/check/              deterministic clause checker    (live)
-engine/report/             text now; Excel + PDF next      (partial)
+engine/check/              deterministic clause checkers   (live: §4 + §6)
+engine/report/             text + Excel (--xlsx); PDF next (live)
 tests/                     golden fixtures                 (live)
 ```
 
