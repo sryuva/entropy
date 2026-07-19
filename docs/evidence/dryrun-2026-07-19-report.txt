@@ -1,0 +1,47 @@
+ENTROPY - ECBC 2017 COMPLIANCE REPORT
+Project: Skyline One (dry run)
+Location: Delhi  |  Climate zone: composite  |  Target: ECBC
+Date: 2026-07-19
+====================================================================================================
+
+-- ENVELOPE ----------------------------------------------------------------------------------------
+ECBC 2017 4.3.1    Maximum roof assembly U-factor                          limit 0.33 W/m2.K    actual 0.31       PASS  [schema value pending verification]
+ECBC 2017 4.3.2    Maximum opaque external wall assembly U-factor          limit 0.4 W/m2.K     actual 0.38       PASS  [schema value pending verification]
+ECBC 2017 4.3.3    Maximum vertical fenestration U-factor                  limit 3 W/m2.K       actual 2.8        PASS  [schema value pending verification]
+ECBC 2017 4.3.3    Maximum SHGC for vertical fenestration, WWR <= 40%      limit 0.27 -         actual 0.25       PASS  [schema value pending verification]
+ECBC 2017 4.3.3    Maximum window-to-wall ratio (prescriptive path)        limit 40 %           actual 32         PASS  [schema value pending verification]
+ECBC 2017 4.3.4    Maximum skylight-to-roof ratio                          limit 5 %            actual 0          PASS  [schema value pending verification]
+
+-- LIGHTING ----------------------------------------------------------------------------------------
+ECBC 2017 6.3.2    Maximum interior lighting power density [office]        limit 9.5 W/m2       actual 9.84       FAIL  [schema value pending verification]
+
+-- HVAC --------------------------------------------------------------------------------------------
+ECBC 2017 5.2.2    Minimum COP for unitary air conditioners (cooling capacity below 40 kW) limit 3.1 W/W        actual 3.4        PASS  [schema value pending verification]
+ECBC 2017 5.2.2    Minimum COP for water-cooled centrifugal chillers (above 1050 kW) limit 6.1 W/W        actual missing    NEEDS_DATA  [schema value pending verification]
+ECBC 2017 5.2.3    Equipment sized per calculated design loads (IS/ISHRAE basis); oversizing capped limit 25 %           actual 18         PASS  [schema value pending verification]
+ECBC 2017 5.2.4    Maximum fan system power per unit airflow (constant volume) limit 0.6 W per m3/h actual 0.55       PASS  [schema value pending verification]
+ECBC 2017 5.2.5    Air-side economizer required for systems above threshold in eligible zones (boolean: provided) limit 1 bool         actual 1          PASS  [schema value pending verification]
+
+-- WHOLE-BUILDING SIMULATION -----------------------------------------------------------------------
+EPI: 98.5 kWh/m2.yr  (annual EnergyPlus run, 8760 hours, weather IND_DL_New.Delhi-Safdarjung.AP.421820_ISHRAE2014.epw)
+Electricity 48152 kWh | cooling elec-equiv 40287 kWh | heating elec-equiv 10110 kWh
+Declared assumptions: cooling COP 3.0, heating efficiency 0.9; v0 single-zone ideal-loads model (see engine/simulate/idf_builder.py V0_ASSUMPTIONS).
+
+-- COST ESTIMATE -----------------------------------------------------------------------------------
+SKU                DESCRIPTION                               QTY   UNIT PRICE          TOTAL  STATUS
+ENT-FANS-000000    [SIMULATED] hvac.fans component varian     12     WITHHELD              -  simulated
+ENT-HYDR-000001    [SIMULATED] fire.hydrants component va      4     WITHHELD              -  simulated
+ENT-PANE-000011    [SIMULATED] electrical.panels componen      2     WITHHELD              -  simulated
+TOTAL (priced lines only)                                                                 0 INR
+NOTE: 3 line(s) withheld pending quoted/verified pricing. This estimate is INCOMPLETE.
+
+-- RESULT ------------------------------------------------------------------------------------------
+10 pass, 1 deviation(s), 1 awaiting data
+
+-- ENGINEER SIGN-OFF -------------------------------------------------------------------------------
+Engineer sign-off: PENDING - this package has not been stamped and is not valid for submission.
+
+****************************************************************************************************
+DRAFT - NOT FOR SUBMISSION
+Reasons: schema values pending 2-person verification; 1 clause(s) awaiting data; cost lines awaiting quoted pricing
+****************************************************************************************************

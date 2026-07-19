@@ -1,0 +1,17 @@
+{
+  "note": "DRY RUN bill of quantities. SKUs reference the SIMULATED seed database; the estimator must withhold every price. Replace with real BOQ + quoted records for pilots.",
+  "items": [
+    {
+      "sku_id": "ENT-FANS-000000",
+      "qty": 12
+    },
+    {
+      "sku_id": "ENT-HYDR-000001",
+      "qty": 4
+    },
+    {
+      "sku_id": "ENT-PANE-000011",
+      "qty": 2
+    }
+  ]
+}

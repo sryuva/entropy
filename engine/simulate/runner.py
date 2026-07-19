@@ -154,3 +154,8 @@ def sum_facility_meters(path: Path) -> dict:
         "district_heating_J": col_sum("DistrictHeatingWater:Facility"),
         "rows": len(data),
     }
+
+
+def resolve_zone_of(building) -> str:
+    from engine.models import resolve_zone
+    return building.zone or resolve_zone(building.city)

@@ -1,4 +1,9 @@
-"""CLI: python -m engine.cli check examples/sample_building.json [--zone composite]"""
+"""CLI.
+
+  entropy check examples/sample_building.json          prescriptive checks only
+  entropy gaps  examples/sample_building.json          write NEEDS_DATA gap file
+  entropy run   examples/sample_building.json [opts]   full pipeline -> report
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +12,6 @@ import sys
 from pathlib import Path
 
 from engine.check.envelope import check_envelope
-from engine.check.lighting import check_lighting
 from engine.models import Building
 from engine.report.render import render_text
 
@@ -15,28 +19,82 @@ from engine.report.render import render_text
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="entropy")
     sub = p.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("check", help="run prescriptive envelope + lighting checks")
+
+    c = sub.add_parser("check", help="run prescriptive envelope checks")
     c.add_argument("building_json", type=Path)
-    c.add_argument("--zone", default=None, help="override climate zone")
+    c.add_argument("--zone", default=None)
     c.add_argument("--reviewer", default="UNASSIGNED")
     c.add_argument("--licence", default="-")
     c.add_argument("--xlsx", type=Path, default=None,
                    help="also write the Excel deliverable to this path")
+
+    g = sub.add_parser("gaps", help="write NEEDS_DATA gap file for a building")
+    g.add_argument("building_json", type=Path)
+    g.add_argument("--out", type=Path, default=None)
+
+    r = sub.add_parser("run", help="full pipeline: ingest->check->simulate->cost->report")
+    r.add_argument("building_file", type=Path)
+    r.add_argument("--resolutions", type=Path, default=None)
+    r.add_argument("--boq", type=Path, default=None)
+    r.add_argument("--costdb", type=Path, default=None)
+    r.add_argument("--state", default=None)
+    r.add_argument("--area", type=float, default=1000.0,
+                   help="conditioned floor area m2 (until IFC supplies it)")
+    r.add_argument("--no-simulate", action="store_true")
+    r.add_argument("--review", type=Path, default=None,
+                   help="review record JSON from the stamp workflow")
+    r.add_argument("--workdir", type=Path, default=Path("out"))
+    r.add_argument("--out", type=Path, default=None,
+                   help="write report to file (default: workdir/report.txt)")
+
     args = p.parse_args(argv)
 
-    data = json.loads(args.building_json.read_text())
-    building = Building(**data)
-    if args.zone:
-        building.zone = args.zone
-    checks = check_envelope(building) + check_lighting(building)
-    print(render_text(building, checks, reviewer=args.reviewer,
-                      licence_no=args.licence))
-    if args.xlsx:
-        from engine.report.excel import render_excel
-        render_excel(building, checks, args.xlsx, reviewer=args.reviewer,
-                     licence_no=args.licence)
-        print(f"\nExcel deliverable written: {args.xlsx}", file=sys.stderr)
-    return 0
+    if args.cmd == "check":
+        data = json.loads(args.building_json.read_text())
+        building = Building(**data)
+        if args.zone:
+            building.zone = args.zone
+        checks = check_envelope(building)
+        print(render_text(building, checks, reviewer=args.reviewer,
+                          licence_no=args.licence))
+        if args.xlsx:
+            from engine.report.xlsx import render_xlsx
+            render_xlsx(building, checks, args.xlsx,
+                        reviewer=args.reviewer, licence_no=args.licence)
+            print(f"\nExcel deliverable written to {args.xlsx}")
+        return 0
+
+    if args.cmd == "gaps":
+        from engine.ingest.loader import load_building
+        from engine.ingest.resolve import write_gap_file
+        building = load_building(args.building_json)
+        out = args.out or args.building_json.with_suffix(".gaps.json")
+        n = write_gap_file(building, out)
+        print(f"{n} gap(s) written to {out}")
+        print("Fill 'value' AND 'source' for each, then:")
+        print(f"  entropy run {args.building_json} --resolutions {out}")
+        return 0
+
+    if args.cmd == "run":
+        from engine.pipeline import run_pipeline
+        from engine.report.full_report import render_full
+        res = run_pipeline(
+            args.building_file, resolutions=args.resolutions, boq=args.boq,
+            costdb_file=args.costdb, state=args.state,
+            floor_area_m2=args.area, workdir=args.workdir,
+            simulate=not args.no_simulate, review_file=args.review,
+            progress=lambda m: print(m, flush=True),
+        )
+        report = render_full(res)
+        out = args.out or (args.workdir / "report.txt")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(report)
+        print()
+        print(report)
+        print(f"\n[deliver] report written to {out}")
+        return 0
+
+    return 1
 
 
 if __name__ == "__main__":
