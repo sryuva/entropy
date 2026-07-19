@@ -6,12 +6,14 @@ requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.0",
     "openpyxl>=3.1",
+    "reportlab>=4.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pypdf>=4.0"]   # pypdf: text extraction in report tests
 simulate = ["eppy>=0.5.63"]        # EnergyPlus IDF scripting
 ingest = ["ifcopenshell>=0.8"]     # IFC parsing
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
