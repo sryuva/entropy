@@ -1,0 +1,24 @@
+{
+  "$schema_version": "0.1.0",
+  "record": {
+    "sku_id": "string, ENT-<CAT>-<seq>",
+    "category": "one of categories[]",
+    "description": "string",
+    "unit": "no | m | m2 | kg | set | lot",
+    "spec_ref": "IS / ECBC / manufacturer spec reference",
+    "price_inr": "number",
+    "price_region": "ncr | mumbai | bengaluru | hyderabad | pune | chennai",
+    "price_status": "simulated | quoted | verified",
+    "source": "string, required unless simulated",
+    "as_of": "ISO date"
+  },
+  "categories": [
+    "hvac.chillers", "hvac.vrf", "hvac.ahu", "hvac.fans", "hvac.ducting",
+    "hvac.piping", "hvac.insulation", "hvac.controls",
+    "electrical.transformers", "electrical.panels", "electrical.cabling",
+    "electrical.lighting", "electrical.ups", "electrical.earthing",
+    "plumbing.pumps", "plumbing.piping", "plumbing.valves",
+    "plumbing.tanks", "plumbing.fixtures",
+    "fire.sprinklers", "fire.hydrants", "fire.alarm", "fire.pumps"
+  ]
+}
