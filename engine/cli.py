@@ -20,6 +20,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--zone", default=None, help="override climate zone")
     c.add_argument("--reviewer", default="UNASSIGNED")
     c.add_argument("--licence", default="-")
+    c.add_argument("--xlsx", type=Path, default=None,
+                   help="also write the Excel deliverable to this path")
     args = p.parse_args(argv)
 
     data = json.loads(args.building_json.read_text())
@@ -29,6 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     checks = check_envelope(building) + check_lighting(building)
     print(render_text(building, checks, reviewer=args.reviewer,
                       licence_no=args.licence))
+    if args.xlsx:
+        from engine.report.excel import render_excel
+        render_excel(building, checks, args.xlsx, reviewer=args.reviewer,
+                     licence_no=args.licence)
+        print(f"\nExcel deliverable written: {args.xlsx}", file=sys.stderr)
     return 0
 
 
