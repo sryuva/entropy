@@ -1,0 +1,17 @@
+[project]
+name = "entropy-engine"
+version = "0.1.0"
+description = "ECBC 2017 compliance pipeline: ingest -> simulate -> check -> report"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+simulate = ["eppy>=0.5.63"]        # EnergyPlus IDF scripting
+ingest = ["ifcopenshell>=0.8"]     # IFC parsing
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
