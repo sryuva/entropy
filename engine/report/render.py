@@ -21,7 +21,7 @@ def render_text(building: Building, checks: list[ClauseCheck],
     unverified = any(not c.schema_verified for c in checks)
 
     lines = [
-        "ENTROPY - ECBC 2017 COMPLIANCE CHECK (Chapter 4: Building Envelope)",
+        "ENTROPY - ECBC 2017 COMPLIANCE CHECK (Prescriptive: Envelope + Lighting)",
         f"Project: {building.name}",
         f"Location: {building.city.title()}  |  Climate zone: {zone}  |  "
         f"Target level: {building.compliance_level.value.upper()}",

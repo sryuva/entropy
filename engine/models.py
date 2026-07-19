@@ -38,12 +38,23 @@ class BuildingEnvelope(BaseModel):
     srr_percent: float | None = None
 
 
+class BuildingLighting(BaseModel):
+    """Lighting parameters as extracted from drawings/schedules.
+
+    interior_lpd_w_m2 is the installed interior lighting power divided by
+    gross lighted carpet area (ECBC 2017 6.3.4), computed upstream.
+    """
+    interior_lpd_w_m2: float | None = None
+
+
 class Building(BaseModel):
     name: str
     city: str
     zone: str | None = None          # resolved from schema/zones.json if absent
+    building_type: str | None = None  # slug per schema/ecbc/lighting.json
     compliance_level: ComplianceLevel = ComplianceLevel.ECBC
     envelope: BuildingEnvelope = Field(default_factory=BuildingEnvelope)
+    lighting: BuildingLighting = Field(default_factory=BuildingLighting)
 
 
 class ClauseCheck(BaseModel):

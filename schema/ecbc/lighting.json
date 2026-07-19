@@ -1,0 +1,53 @@
+{
+  "$schema_version": "0.1.0",
+  "chapter": "ECBC 2017 Chapter 6 - Lighting and Controls",
+  "source": "ECBC 2017 (BEE, June 2017, incorporating 2019 corrigenda), 6.3.2 Building Area Method",
+  "transcription_note": "Values transcribed from a state-notified copy of ECBC 2017 (ecbc.in mirror); 2-person verification must be against the official BEE publication.",
+  "verification_status": "DRAFT - values transcribed from ECBC 2017; each entry must be independently verified by two reviewers against the official PDF before client use",
+  "compliance_levels": ["ecbc", "ecbc_plus", "super_ecbc"],
+  "clauses": [
+    {
+      "id": "interior_lpd_building_area",
+      "clause": "6.3.2",
+      "tables": {
+        "ecbc": "Table 6-1",
+        "ecbc_plus": "Table 6-2",
+        "super_ecbc": "Table 6-3"
+      },
+      "description": "Maximum interior lighting power density",
+      "parameter": "interior_lpd_w_m2",
+      "unit": "W/m2",
+      "operator": "<=",
+      "limits_by_building_type": {
+        "office":                  {"ecbc": 9.5,  "ecbc_plus": 7.6,  "super_ecbc": 5.0},
+        "hospital":                {"ecbc": 9.7,  "ecbc_plus": 7.8,  "super_ecbc": 4.9},
+        "hotel":                   {"ecbc": 9.5,  "ecbc_plus": 7.6,  "super_ecbc": 4.8},
+        "shopping_mall":           {"ecbc": 14.1, "ecbc_plus": 11.3, "super_ecbc": 7.0},
+        "university_school":       {"ecbc": 11.2, "ecbc_plus": 9.0,  "super_ecbc": 6.0},
+        "library":                 {"ecbc": 12.2, "ecbc_plus": 9.8,  "super_ecbc": 6.1},
+        "dining_bar_lounge":       {"ecbc": 12.2, "ecbc_plus": 9.8,  "super_ecbc": 6.1},
+        "dining_cafeteria":        {"ecbc": 11.5, "ecbc_plus": 9.2,  "super_ecbc": 5.8},
+        "dining_family":           {"ecbc": 10.9, "ecbc_plus": 8.7,  "super_ecbc": 5.5},
+        "dormitory":               {"ecbc": 9.1,  "ecbc_plus": 7.3,  "super_ecbc": 4.6},
+        "fire_station":            {"ecbc": 9.7,  "ecbc_plus": 7.8,  "super_ecbc": 4.9},
+        "gymnasium":               {"ecbc": 10.0, "ecbc_plus": 8.0,  "super_ecbc": 5.0},
+        "manufacturing":           {"ecbc": 12.0, "ecbc_plus": 9.6,  "super_ecbc": 6.0},
+        "motion_picture_theater":  {"ecbc": 9.43, "ecbc_plus": 7.5,  "super_ecbc": 4.7},
+        "museum":                  {"ecbc": 10.2, "ecbc_plus": 8.2,  "super_ecbc": 5.1},
+        "post_office":             {"ecbc": 10.5, "ecbc_plus": 8.4,  "super_ecbc": 5.3},
+        "religious_building":      {"ecbc": 12.0, "ecbc_plus": 9.6,  "super_ecbc": 6.0},
+        "sports_arena":            {"ecbc": 9.7,  "ecbc_plus": 7.8,  "super_ecbc": 4.9},
+        "transportation":          {"ecbc": 9.2,  "ecbc_plus": 7.4,  "super_ecbc": 4.6},
+        "warehouse":               {"ecbc": 7.08, "ecbc_plus": 5.7,  "super_ecbc": 3.5},
+        "performing_arts_theater": {"ecbc": 16.3, "ecbc_plus": 13.0, "super_ecbc": 8.2},
+        "police_station":          {"ecbc": 9.9,  "ecbc_plus": 7.9,  "super_ecbc": 5.0},
+        "workshop":                {"ecbc": 14.1, "ecbc_plus": 11.3, "super_ecbc": 7.1},
+        "automotive_facility":     {"ecbc": 9.0,  "ecbc_plus": 7.2,  "super_ecbc": 4.5},
+        "convention_center":       {"ecbc": 12.5, "ecbc_plus": 10.0, "super_ecbc": 6.3},
+        "parking_garage":          {"ecbc": 3.0,  "ecbc_plus": 2.4,  "super_ecbc": 1.5}
+      },
+      "significance": "critical",
+      "verified": false
+    }
+  ]
+}

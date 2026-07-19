@@ -1,6 +1,7 @@
 {
   "name": "Sample Office Block A (fixture)",
   "city": "delhi",
+  "building_type": "office",
   "compliance_level": "ecbc",
   "envelope": {
     "roof_u_w_m2k": 0.31,
@@ -8,5 +9,8 @@
     "fenestration_u_w_m2k": 2.8,
     "fenestration_shgc": 0.25,
     "wwr_percent": 32.0
+  },
+  "lighting": {
+    "interior_lpd_w_m2": 8.9
   }
 }
