@@ -1,0 +1,100 @@
+{
+  "$schema_version": "0.1.0",
+  "chapter": "ECBC 2017 Chapter 4 - Building Envelope",
+  "source": "ECBC 2017 (BEE, June 2017, incorporating 2019 corrigenda)",
+  "verification_status": "DRAFT - values transcribed from ECBC 2017; each entry must be independently verified by two reviewers against the official PDF before client use",
+  "compliance_levels": ["ecbc", "ecbc_plus", "super_ecbc"],
+  "clauses": [
+    {
+      "id": "roof_u_value",
+      "clause": "4.3.1",
+      "table": "Table 4-1",
+      "description": "Maximum roof assembly U-factor",
+      "parameter": "roof_u_w_m2k",
+      "unit": "W/m2.K",
+      "operator": "<=",
+      "limits": {
+        "all_zones": {"ecbc": 0.33, "ecbc_plus": 0.28, "super_ecbc": 0.26}
+      },
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "wall_u_value",
+      "clause": "4.3.2",
+      "table": "Table 4-2",
+      "description": "Maximum opaque external wall assembly U-factor",
+      "parameter": "wall_u_w_m2k",
+      "unit": "W/m2.K",
+      "operator": "<=",
+      "limits": {
+        "hot_dry":    {"ecbc": 0.40, "ecbc_plus": 0.34, "super_ecbc": 0.22},
+        "warm_humid": {"ecbc": 0.40, "ecbc_plus": 0.34, "super_ecbc": 0.22},
+        "composite":  {"ecbc": 0.40, "ecbc_plus": 0.34, "super_ecbc": 0.22},
+        "temperate":  {"ecbc": 0.55, "ecbc_plus": 0.44, "super_ecbc": 0.34},
+        "cold":       {"ecbc": 0.40, "ecbc_plus": 0.34, "super_ecbc": 0.22}
+      },
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "fenestration_u_value",
+      "clause": "4.3.3",
+      "table": "Table 4-3",
+      "description": "Maximum vertical fenestration U-factor",
+      "parameter": "fenestration_u_w_m2k",
+      "unit": "W/m2.K",
+      "operator": "<=",
+      "limits": {
+        "all_zones": {"ecbc": 3.00, "ecbc_plus": 2.20, "super_ecbc": 1.80}
+      },
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "fenestration_shgc_wwr_le_40",
+      "clause": "4.3.3",
+      "table": "Table 4-4",
+      "description": "Maximum SHGC for vertical fenestration, WWR <= 40%",
+      "parameter": "fenestration_shgc",
+      "unit": "-",
+      "operator": "<=",
+      "applies_if": {"wwr_percent": {"<=": 40}},
+      "limits": {
+        "hot_dry":    {"ecbc": 0.27, "ecbc_plus": 0.25, "super_ecbc": 0.22},
+        "warm_humid": {"ecbc": 0.27, "ecbc_plus": 0.25, "super_ecbc": 0.22},
+        "composite":  {"ecbc": 0.27, "ecbc_plus": 0.25, "super_ecbc": 0.22},
+        "temperate":  {"ecbc": 0.27, "ecbc_plus": 0.25, "super_ecbc": 0.22},
+        "cold":       {"ecbc": 0.62, "ecbc_plus": 0.51, "super_ecbc": 0.51}
+      },
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "wwr_max",
+      "clause": "4.3.3",
+      "description": "Maximum window-to-wall ratio (prescriptive path)",
+      "parameter": "wwr_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {
+        "all_zones": {"ecbc": 40.0, "ecbc_plus": 40.0, "super_ecbc": 40.0}
+      },
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "skylight_ratio_max",
+      "clause": "4.3.4",
+      "description": "Maximum skylight-to-roof ratio",
+      "parameter": "srr_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {
+        "all_zones": {"ecbc": 5.0, "ecbc_plus": 5.0, "super_ecbc": 5.0}
+      },
+      "significance": "major",
+      "verified": false
+    }
+  ]
+}
