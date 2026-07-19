@@ -54,6 +54,7 @@ class Building(BaseModel):
     building_type: str | None = None  # slug per schema/ecbc/lighting.json
     compliance_level: ComplianceLevel = ComplianceLevel.ECBC
     envelope: BuildingEnvelope = Field(default_factory=BuildingEnvelope)
+    extras: dict | None = None   # non-envelope parameters (hvac, lighting inputs)
     lighting: BuildingLighting = Field(default_factory=BuildingLighting)
 
 

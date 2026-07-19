@@ -1,0 +1,69 @@
+{
+  "$schema_version": "0.1.0",
+  "chapter": "ECBC 2017 Chapter 5 - Comfort Systems and Controls",
+  "source": "ECBC 2017 (BEE)",
+  "verification_status": "DRAFT - values transcribed from ECBC 2017; each entry must be independently verified by two reviewers before client use",
+  "clauses": [
+    {
+      "id": "unitary_ac_cop",
+      "clause": "5.2.2",
+      "table": "Table 5-1",
+      "description": "Minimum COP for unitary air conditioners (cooling capacity below 40 kW)",
+      "parameter": "unitary_ac_cop",
+      "unit": "W/W",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 3.10, "ecbc_plus": 3.30, "super_ecbc": 3.50}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "chiller_cop_water_cooled",
+      "clause": "5.2.2",
+      "table": "Table 5-3",
+      "description": "Minimum COP for water-cooled centrifugal chillers (above 1050 kW)",
+      "parameter": "chiller_cop",
+      "unit": "W/W",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 6.10, "ecbc_plus": 6.30, "super_ecbc": 6.50}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "hvac_sizing_basis",
+      "clause": "5.2.3",
+      "description": "Equipment sized per calculated design loads (IS/ISHRAE basis); oversizing capped",
+      "parameter": "hvac_oversize_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 25.0, "ecbc_plus": 25.0, "super_ecbc": 25.0}},
+      "significance": "major",
+      "verified": false
+    },
+    {
+      "id": "fan_power_limit",
+      "clause": "5.2.4",
+      "description": "Maximum fan system power per unit airflow (constant volume)",
+      "parameter": "fan_w_per_cmh",
+      "unit": "W per m3/h",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 0.60, "ecbc_plus": 0.50, "super_ecbc": 0.42}},
+      "significance": "major",
+      "verified": false
+    },
+    {
+      "id": "economizer_requirement",
+      "clause": "5.2.5",
+      "description": "Air-side economizer required for systems above threshold in eligible zones (boolean: provided)",
+      "parameter": "economizer_provided",
+      "unit": "bool",
+      "operator": "==",
+      "limits": {
+        "composite": {"ecbc": 1, "ecbc_plus": 1, "super_ecbc": 1},
+        "cold":      {"ecbc": 1, "ecbc_plus": 1, "super_ecbc": 1},
+        "temperate": {"ecbc": 1, "ecbc_plus": 1, "super_ecbc": 1}
+      },
+      "significance": "minor",
+      "verified": false
+    }
+  ]
+}

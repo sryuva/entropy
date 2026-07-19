@@ -1,0 +1,9 @@
+{
+  "$schema_version": "0.1.0",
+  "state": "karnataka",
+  "source": "Karnataka ECBC notification",
+  "verification_status": "STUB - structure only; every value must be filled and verified from the official state notification before use",
+  "notified": true,
+  "overrides": [],
+  "additional_clauses": []
+}
