@@ -1,0 +1,9 @@
+{
+  "$schema_version": "0.1.0",
+  "state": "gujarat",
+  "source": "No notified state ECBC rule exists to cite as of July 2026. Nodal agency: GEDA (Gujarat Energy Development Agency).",
+  "verification_status": "WATCHING - Gujarat has not notified ECBC; still drafting / awaiting state cabinet approval. There is nothing to encode yet. Projects in Gujarat check against national ECBC 2017 only.",
+  "notified": false,
+  "overrides": [],
+  "additional_clauses": []
+}

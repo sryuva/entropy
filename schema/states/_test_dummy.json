@@ -1,0 +1,18 @@
+{
+  "$schema_version": "0.1.0",
+  "state": "_test_dummy",
+  "source": "TEST FIXTURE ONLY - NOT A REAL STATE. Values are deliberately nonsense (limit 999) so no one can mistake this for real data.",
+  "verification_status": "TEST FIXTURE - never use outside tests",
+  "notified": false,
+  "overrides": [
+    {"match": "wall_u_value",
+     "patch": {"limits": {"composite": {"ecbc": 999.0, "ecbc_plus": 999.0, "super_ecbc": 999.0}},
+               "description": "TEST DUMMY override - wall U limit set to nonsense 999"}}
+  ],
+  "additional_clauses": [
+    {"id": "_dummy_extra", "clause": "TEST-1", "description": "TEST DUMMY additional clause",
+     "parameter": "wall_u_w_m2k", "unit": "W/m2.K", "operator": "<=",
+     "limits": {"all_zones": {"ecbc": 999.0, "ecbc_plus": 999.0, "super_ecbc": 999.0}},
+     "significance": "minor", "verified": false}
+  ]
+}

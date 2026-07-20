@@ -1,0 +1,10 @@
+{
+  "$schema_version": "0.1.0",
+  "state": "haryana",
+  "source": "Haryana Energy Conservation Building Code (HECBC 2022), HAREDA (Haryana New & Renewable Energy Department). Notified since 2016, updated 2022. Reference: hareda.gov.in/ecbc-and-ens-buildings/",
+  "verification_status": "STUB - notification identified and citable; values pending transcription from the official HECBC 2022 document + 2-person verification. DO NOT add values without the document open.",
+  "notified": true,
+  "notes": "Pilot state (covers Gurugram / NCR commercial activity). Full HECBC 2022 text hosted at cdnbbsr.s3waas.gov.in per state site.",
+  "overrides": [],
+  "additional_clauses": []
+}
