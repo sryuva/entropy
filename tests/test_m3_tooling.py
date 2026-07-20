@@ -134,3 +134,22 @@ def test_multizone_refuses_plate_too_small(tmp_path):
             build_idf_multizone(b, tmp_path, floor_area_m2=40.0)
     except SimulationNotAvailable:
         pytest.skip("EnergyPlus not installed")
+
+
+# -- HTML report --------------------------------------------------------------
+def test_html_report_matches_text_honesty(tmp_path):
+    """HTML must carry the same honesty markers as the text report and add
+    no data of its own."""
+    from engine.pipeline import run_pipeline
+    from engine.report.html_report import render_html
+    root = Path(__file__).resolve().parent.parent
+    res = run_pipeline(root / "examples" / "skyline_one.json",
+                       boq=root / "examples" / "skyline_one.boq.json",
+                       costdb_file=root / "costdb" / "seed" / "seed.jsonl",
+                       workdir=tmp_path, simulate=False)
+    h = render_html(res)
+    assert "DRAFT - NOT FOR SUBMISSION" in h
+    assert "WITHHELD" in h
+    assert "ECBC 2017 4.3.1" in h
+    assert "pending 2-person verification" in h
+    assert "does not replace" in h            # engineer disclaimer

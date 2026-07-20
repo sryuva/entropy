@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy compliance report - Skyline One (dry run)</title><style>
+:root{--ink:#0D2E36;--mut:#5C7276;--faint:#93A6A8;--hair:#E5ECEC;--bg:#F7FAF9;
+--ok:#1E9E6E;--okbg:#E4F5EC;--warn:#B8892A;--warnbg:#FAF3DF;--bad:#C0564A;--badbg:#FBEDEB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;background:var(--bg);
+color:var(--ink);padding:48px 32px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.4px}
+.meta{margin-top:8px;font-size:13.5px;color:var(--mut)}
+.banner{border-radius:12px;padding:16px 20px;margin:24px 0;font-size:14px}
+.banner.draft{background:var(--warnbg);border:1px solid rgba(184,137,42,.4);color:var(--warn)}
+.banner.ok{background:var(--okbg);border:1px solid rgba(30,158,110,.35);color:var(--ok)}
+h2{font-size:12px;letter-spacing:1.6px;color:var(--faint);margin:32px 0 12px;
+font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--hair);
+border-radius:12px;overflow:hidden}
+th{font-size:10.5px;letter-spacing:1.2px;color:var(--faint);text-align:left;
+padding:12px 14px;border-bottom:1px solid var(--hair);font-weight:500;
+font-family:ui-monospace,Menlo,monospace}
+td{padding:11px 14px;font-size:13.5px;border-top:1px solid var(--hair)}
+td.num,th.num{text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.chip{display:inline-block;min-width:34px;text-align:center;padding:3px 9px;
+border-radius:6px;font-size:11px;font-weight:600;font-family:ui-monospace,Menlo,monospace}
+.PASS{background:var(--okbg);color:var(--ok)}
+.FAIL{background:var(--badbg);color:var(--bad)}
+.NEEDS_DATA{background:var(--warnbg);color:var(--warn)}
+.NA{background:#EFF3F3;color:var(--faint)}
+.card{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:18px 20px;font-size:13.5px}
+.card p{margin-bottom:6px}
+.big{font-size:26px;font-weight:600;letter-spacing:-.6px}
+.small{font-size:12px;color:var(--mut)}
+.unver{font-size:10.5px;color:var(--warn);font-family:ui-monospace,Menlo,monospace}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--hair);
+font-size:11.5px;color:var(--faint)}
+</style></head>
+<body><div class="wrap"><header>
+<h1>ECBC 2017 compliance report</h1>
+<div class="meta">Skyline One (dry run) &nbsp;|&nbsp; Delhi
+&nbsp;|&nbsp; Climate zone: composite &nbsp;|&nbsp; Target: ECBC
+&nbsp;|&nbsp; 2026-07-20</div></header>
+<div class='banner draft'><b>DRAFT - NOT FOR SUBMISSION.</b> schema values pending 2-person verification; 1 clause(s) awaiting data; cost lines awaiting quoted pricing.</div>
+<div class="card"><b>10 pass &nbsp; 1 deviation(s) &nbsp;
+1 awaiting data</b></div>
+<h2>envelope</h2><table><tr><th>CLAUSE</th><th>REQUIREMENT</th><th class='num'>LIMIT</th><th class='num'>MEASURED</th><th class='num'>STATUS</th></tr><tr><td class='mono'>ECBC 2017 4.3.1</td><td>Maximum roof assembly U-factor<div class="unver">value pending 2-person verification</div></td><td class='num'>0.33 W/m2.K</td><td class='num'>0.31</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 4.3.2</td><td>Maximum opaque external wall assembly U-factor<div class="unver">value pending 2-person verification</div></td><td class='num'>0.4 W/m2.K</td><td class='num'>0.38</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 4.3.3</td><td>Maximum vertical fenestration U-factor<div class="unver">value pending 2-person verification</div></td><td class='num'>3 W/m2.K</td><td class='num'>2.8</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 4.3.3</td><td>Maximum SHGC for vertical fenestration, WWR &lt;= 40%<div class="unver">value pending 2-person verification</div></td><td class='num'>0.27 -</td><td class='num'>0.25</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 4.3.3</td><td>Maximum window-to-wall ratio (prescriptive path)<div class="unver">value pending 2-person verification</div></td><td class='num'>40 %</td><td class='num'>32</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 4.3.4</td><td>Maximum skylight-to-roof ratio<div class="unver">value pending 2-person verification</div></td><td class='num'>5 %</td><td class='num'>0</td><td class='num'><span class='chip PASS'>PASS</span></td></tr></table><h2>lighting</h2><table><tr><th>CLAUSE</th><th>REQUIREMENT</th><th class='num'>LIMIT</th><th class='num'>MEASURED</th><th class='num'>STATUS</th></tr><tr><td class='mono'>ECBC 2017 6.3.2</td><td>Maximum interior lighting power density [office]<div class="unver">value pending 2-person verification</div></td><td class='num'>9.5 W/m2</td><td class='num'>9.84</td><td class='num'><span class='chip FAIL'>FAIL</span></td></tr></table><h2>hvac</h2><table><tr><th>CLAUSE</th><th>REQUIREMENT</th><th class='num'>LIMIT</th><th class='num'>MEASURED</th><th class='num'>STATUS</th></tr><tr><td class='mono'>ECBC 2017 5.2.2</td><td>Minimum COP for unitary air conditioners (cooling capacity below 40 kW)<div class="unver">value pending 2-person verification</div></td><td class='num'>3.1 W/W</td><td class='num'>3.4</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 5.2.2</td><td>Minimum COP for water-cooled centrifugal chillers (above 1050 kW)<div class="unver">value pending 2-person verification</div></td><td class='num'>6.1 W/W</td><td class='num'>missing</td><td class='num'><span class='chip NEEDS_DATA'>NEEDS_DATA</span></td></tr><tr><td class='mono'>ECBC 2017 5.2.3</td><td>Equipment sized per calculated design loads (IS/ISHRAE basis); oversizing capped<div class="unver">value pending 2-person verification</div></td><td class='num'>25 %</td><td class='num'>18</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 5.2.4</td><td>Maximum fan system power per unit airflow (constant volume)<div class="unver">value pending 2-person verification</div></td><td class='num'>0.6 W per m3/h</td><td class='num'>0.55</td><td class='num'><span class='chip PASS'>PASS</span></td></tr><tr><td class='mono'>ECBC 2017 5.2.5</td><td>Air-side economizer required for systems above threshold in eligible zones (boolean: provided)<div class="unver">value pending 2-person verification</div></td><td class='num'>1 bool</td><td class='num'>1</td><td class='num'><span class='chip PASS'>PASS</span></td></tr></table><h2>whole-building simulation</h2><div class='card'><div class='big'>97.5 <span class='small'>kWh/m2.yr</span></div><p class='small'>Annual EnergyPlus run, 8760 hours, weather IND_DL_New.Delhi-Safdarjung.AP.421820_ISHRAE2014.epw</p><p class='small'>Model: multizone ideal-loads. Declared: cooling COP 3.0, heating efficiency 0.9.</p><p class='small'>Sanity: within the plausible office range (60.0, 220.0) kWh/m2.yr.</p></div><h2>cost estimate</h2><table><tr><th>SKU</th><th>DESCRIPTION</th><th class='num'>QTY</th><th class='num'>UNIT</th><th class='num'>TOTAL</th><th>STATUS</th></tr><tr><td class='mono'>ENT-FANS-000000</td><td>[SIMULATED] hvac.fans component variant 0</td><td class='num'>12</td><td class='num'><span class='chip NEEDS_DATA'>WITHHELD</span></td><td class='num'>-</td><td>simulated</td></tr><tr><td class='mono'>ENT-HYDR-000001</td><td>[SIMULATED] fire.hydrants component variant 1</td><td class='num'>4</td><td class='num'><span class='chip NEEDS_DATA'>WITHHELD</span></td><td class='num'>-</td><td>simulated</td></tr><tr><td class='mono'>ENT-PANE-000011</td><td>[SIMULATED] electrical.panels component variant 11</td><td class='num'>2</td><td class='num'><span class='chip NEEDS_DATA'>WITHHELD</span></td><td class='num'>-</td><td>simulated</td></tr><tr><td colspan='4'><b>Total (priced lines only)</b></td><td class='num'><b>0</b></td><td>INR</td></tr></table><p class='small' style='margin-top:10px'>3 line(s) withheld pending quoted pricing. This estimate is INCOMPLETE.</p><h2>engineer sign-off</h2><div class='card'><p>Engineer sign-off: PENDING - this package has not been stamped and is not valid for submission.</p></div>
+<footer>Generated by Entropy. Every verdict cites its ECBC clause; missing inputs are
+reported, never guessed; simulated prices are withheld from deliverables. This report
+supports, and does not replace, review and sign-off by a licensed engineer.</footer>
+</div></body></html>

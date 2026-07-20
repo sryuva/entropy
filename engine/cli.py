@@ -50,6 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--workdir", type=Path, default=Path("out"))
     r.add_argument("--out", type=Path, default=None,
                    help="write report to file (default: workdir/report.txt)")
+    r.add_argument("--html", type=Path, default=None,
+                   help="also write an HTML report to this path")
 
     from engine.review.cli_review import add_review_parser, cmd_review
     add_review_parser(sub)
@@ -111,6 +113,11 @@ def main(argv: list[str] | None = None) -> int:
         print()
         print(report)
         print(f"\n[deliver] report written to {out}")
+        if args.html:
+            from engine.report.html_report import render_html
+            args.html.parent.mkdir(parents=True, exist_ok=True)
+            args.html.write_text(render_html(res))
+            print(f"[deliver] HTML report written to {args.html}")
         return 0
 
     return 1
