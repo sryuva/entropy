@@ -47,7 +47,21 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", type=Path, default=None,
                    help="write report to file (default: workdir/report.txt)")
 
+    from engine.review.cli_review import add_review_parser, cmd_review
+    add_review_parser(sub)
+    from engine.verify_schema import add_verify_parser, cmd_verify
+    add_verify_parser(sub)
+    from costdb.ingest import add_quote_parser, cmd_quote
+    add_quote_parser(sub)
+
     args = p.parse_args(argv)
+
+    if args.cmd == "review":
+        return cmd_review(args)
+    if args.cmd == "verify-schema":
+        return cmd_verify(args)
+    if args.cmd == "quote":
+        return cmd_quote(args)
 
     if args.cmd == "check":
         data = json.loads(args.building_json.read_text())
