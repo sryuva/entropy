@@ -41,6 +41,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--area", type=float, default=1000.0,
                    help="conditioned floor area m2 (until IFC supplies it)")
     r.add_argument("--no-simulate", action="store_true")
+    r.add_argument("--multizone", action="store_true",
+                   help="perimeter/core multi-zone model instead of single zone")
+    r.add_argument("--typology", default="office",
+                   help="building typology for the EPI sanity band")
     r.add_argument("--review", type=Path, default=None,
                    help="review record JSON from the stamp workflow")
     r.add_argument("--workdir", type=Path, default=Path("out"))
@@ -96,7 +100,8 @@ def main(argv: list[str] | None = None) -> int:
             args.building_file, resolutions=args.resolutions, boq=args.boq,
             costdb_file=args.costdb, state=args.state,
             floor_area_m2=args.area, workdir=args.workdir,
-            simulate=not args.no_simulate, review_file=args.review,
+            simulate=not args.no_simulate, multizone=args.multizone,
+            typology=args.typology, review_file=args.review,
             progress=lambda m: print(m, flush=True),
         )
         report = render_full(res)

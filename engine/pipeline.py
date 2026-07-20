@@ -16,7 +16,8 @@ from engine.ingest.loader import load_building
 from engine.ingest.resolve import apply_resolutions
 from engine.models import Building, ClauseCheck
 from engine.review.workflow import ReviewRecord
-from engine.simulate.idf_builder import build_idf
+from engine.simulate.benchmarks import sanity_check
+from engine.simulate.idf_builder import build_idf, build_idf_multizone
 from engine.simulate.runner import (SimulationNotAvailable, epw_for_zone,
                                     run_simulation, resolve_zone_of)
 from costdb.estimate import CostEstimate, estimate
@@ -46,6 +47,7 @@ def run_pipeline(building_file: Path, *, resolutions: Path | None = None,
                  boq: Path | None = None, costdb_file: Path | None = None,
                  state: str | None = None, floor_area_m2: float = 1000.0,
                  workdir: Path = Path("out"), simulate: bool = True,
+                 multizone: bool = False, typology: str = "office",
                  review_file: Path | None = None,
                  progress=lambda msg: None) -> PipelineResult:
     # -- stage 1: upload/ingest -------------------------------------------
@@ -67,13 +69,19 @@ def run_pipeline(building_file: Path, *, resolutions: Path | None = None,
     if simulate:
         try:
             sim_dir = workdir / "sim"
-            idf = build_idf(building, sim_dir, floor_area_m2=floor_area_m2)
+            builder = build_idf_multizone if multizone else build_idf
+            idf = builder(building, sim_dir, floor_area_m2=floor_area_m2)
             zone = building.zone or resolve_zone_of(building)
             progress(f"      EnergyPlus annual run, zone {zone}")
             result.simulation = run_simulation(
                 idf, epw_for_zone(zone), sim_dir / "run", floor_area_m2)
+            result.simulation["model"] = "multizone" if multizone else "single-zone"
+            result.simulation["sanity"] = sanity_check(
+                result.simulation["epi_kwh_m2_yr"], typology)
             result.stages.append(StageResult("simulate", "ok",
-                f"EPI {result.simulation['epi_kwh_m2_yr']} kWh/m2.yr"))
+                f"EPI {result.simulation['epi_kwh_m2_yr']} kWh/m2.yr "
+                f"({result.simulation['model']}, "
+                f"sanity {result.simulation['sanity']['status']})"))
         except (SimulationNotAvailable, ValueError) as exc:
             result.simulation_note = str(exc)
             result.stages.append(StageResult("simulate", "skipped", str(exc)))

@@ -54,9 +54,19 @@ def render_full(res: PipelineResult) -> str:
             f"{s['cooling_electric_equiv_kwh']} kWh | heating elec-equiv "
             f"{s['heating_electric_equiv_kwh']} kWh")
         ca = s["conversion_assumptions"]
-        add(f"Declared assumptions: cooling COP {ca['cooling_cop']}, heating "
-            f"efficiency {ca['heating_efficiency']}; v0 single-zone ideal-loads "
-            "model (see engine/simulate/idf_builder.py V0_ASSUMPTIONS).")
+        model = s.get("model", "single-zone")
+        add(f"Model: {model} ideal-loads. Declared assumptions: cooling COP "
+            f"{ca['cooling_cop']}, heating efficiency {ca['heating_efficiency']}; "
+            "see engine/simulate/idf_builder.py "
+            + ("MULTIZONE_ASSUMPTIONS" if model == "multizone" else "V0_ASSUMPTIONS")
+            + " for every modelling simplification.")
+        san = s.get("sanity")
+        if san:
+            if san["status"] == "in_band":
+                add(f"Sanity: EPI within the plausible {san['typology']} range "
+                    f"{san['band']} kWh/m2.yr.")
+            else:
+                add(f"Sanity: {san['status']} - {san['note']}")
     else:
         add(f"NOT RUN: {res.simulation_note}")
 

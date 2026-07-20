@@ -113,3 +113,24 @@ def test_sanity_band_office_and_retail():
     assert sanity_check(183.4, "standalone_retail")["status"] == "in_band"
     assert sanity_check(20.0, "office")["status"] == "OUT_OF_BAND"
     assert sanity_check(150.0, "hospital")["status"] == "no_band"
+
+
+# -- multi-zone model ---------------------------------------------------------
+def test_multizone_declares_its_simplifications():
+    from engine.simulate.idf_builder import MULTIZONE_ASSUMPTIONS
+    assert "adiabatic" in MULTIZONE_ASSUMPTIONS["interzone_walls"]
+    assert MULTIZONE_ASSUMPTIONS["perimeter_depth_m"] > 0
+
+
+def test_multizone_refuses_plate_too_small(tmp_path):
+    import json
+    from engine.models import Building
+    from engine.simulate.idf_builder import build_idf_multizone
+    from engine.simulate.runner import SimulationNotAvailable
+    b = Building(**json.loads(
+        (Path(__file__).resolve().parent.parent / "examples" / "skyline_one.json").read_text()))
+    try:
+        with pytest.raises(ValueError, match="too small"):
+            build_idf_multizone(b, tmp_path, floor_area_m2=40.0)
+    except SimulationNotAvailable:
+        pytest.skip("EnergyPlus not installed")
