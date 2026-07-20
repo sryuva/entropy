@@ -85,6 +85,12 @@ def load_zones() -> dict:
 
 
 def resolve_zone(city: str) -> str:
+    if not city or not city.strip():
+        raise ValueError(
+            "City is unknown (not present in the drawing file). Set 'city' in "
+            "the building JSON or pass an explicit zone - the climate zone "
+            "selects code limits and weather, and is never guessed."
+        )
     zones = load_zones()
     entry = zones["cities"].get(city.strip().lower())
     if entry is None:

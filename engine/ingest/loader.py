@@ -41,4 +41,6 @@ def _load_ifc(path: Path) -> Building:
         city = towns or ""
     # Envelope parameters are NOT derivable reliably from typical IFC exports
     # without material libraries - leave them None so checks show NEEDS_DATA.
-    return Building(name=name, city=city or "delhi")
+    # City is NOT defaulted: an unknown location must be supplied by a human
+    # (it selects the climate zone), never guessed.
+    return Building(name=name, city=city or "")

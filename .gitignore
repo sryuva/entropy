@@ -16,3 +16,6 @@ out/
 *.epJSON
 eplusout*
 costdb/seed/*.jsonl
+
+# exception: public sample fixture for ingestion tests (FZK Haus, KIT, public domain sample)
+!tests/fixtures/sample_house.ifc

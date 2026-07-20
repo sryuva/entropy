@@ -104,3 +104,12 @@ def test_quote_without_source_refused(tmp_path):
     p = _db(tmp_path)
     with pytest.raises(ValueError, match="source"):
         apply_quote(p, "ENT-TEST-000001", 84500, "   ")
+
+
+# -- EPI sanity bands ---------------------------------------------------------
+def test_sanity_band_office_and_retail():
+    from engine.simulate.benchmarks import sanity_check
+    assert sanity_check(166.3, "office")["status"] == "in_band"
+    assert sanity_check(183.4, "standalone_retail")["status"] == "in_band"
+    assert sanity_check(20.0, "office")["status"] == "OUT_OF_BAND"
+    assert sanity_check(150.0, "hospital")["status"] == "no_band"
