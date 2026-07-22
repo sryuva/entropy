@@ -1,0 +1,117 @@
+{
+  "$schema_version": "0.1.0",
+  "chapter": "7 - Electrical and Renewable Energy Systems (electrical power)",
+  "source": "ECBC 2017 (BEE), Chapter 7 clause 7.2. Values transcribed from the HECBC 2022 primary document (which reproduces ECBC 2017 Chapter 7 verbatim), sections 7.2.1-7.2.6, read 2026-07-22. Document: https://cdnbbsr.s3waas.gov.in/s3f80ff32e08a25270b5f252ce39522f72/uploads/2023/08/202308221565273768.pdf",
+  "verification_status": "SOURCED candidates, verified:false. Chapter 7 requirements are tiered (ECBC / ECBC+ / Super ECBC) and NOT climate-zone dependent, so limits use all_zones. Inputs (transformer star rating, motor IE class, power factor, etc.) are supplied via building.extras; missing inputs surface as NEEDS_DATA, never guessed. Pending 2-person verification.",
+  "notes": "Ordinal ratings are encoded as integers for deterministic comparison: BEE star rating as its star count (3/4/5); motor efficiency class IE2/IE3/IE4 as 2/3/4. UPS efficiency (7.2.7) is size-banded, not tier-banded, so it does not fit the tier x limit checker and is intentionally NOT encoded as an automated clause yet (see clauses_deferred).",
+  "clauses_deferred": [
+    {
+      "clause": "7.2.7",
+      "table": "Table 7-4",
+      "reason": "UPS minimum efficiency is banded by UPS size (<20 kVA: 90.2%, 20-100 kVA: 91.9%, >100 kVA: 93.8%) at 100% load, not by compliance tier. The generic checker resolves limits by zone x tier only; encoding this needs size-band support. Deferred rather than mis-encoded."
+    },
+    {
+      "clause": "7.2.4",
+      "table": "Table 7-2 / 7-3",
+      "reason": "Check-metering / sub-metering is a boolean matrix by contract demand and building type, not a numeric threshold. Structural, not a single limit."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "transformer_star_rating",
+      "clause": "7.2.1.1",
+      "table": "Table 7-1",
+      "description": "Minimum BEE star rating for power transformers (dry/oil type)",
+      "parameter": "transformer_star_rating",
+      "unit": "stars",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 3, "ecbc_plus": 4, "super_ecbc": 5}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "feeder_voltage_drop",
+      "clause": "7.2.1.3",
+      "table": null,
+      "description": "Maximum voltage drop for feeders at design load",
+      "parameter": "feeder_voltage_drop_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 2.0, "ecbc_plus": 2.0, "super_ecbc": 2.0}},
+      "significance": "minor",
+      "verified": false
+    },
+    {
+      "id": "branch_voltage_drop",
+      "clause": "7.2.1.3",
+      "table": null,
+      "description": "Maximum voltage drop for branch circuits at design load",
+      "parameter": "branch_voltage_drop_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 3.0, "ecbc_plus": 3.0, "super_ecbc": 3.0}},
+      "significance": "minor",
+      "verified": false
+    },
+    {
+      "id": "motor_efficiency_class",
+      "clause": "7.2.2",
+      "table": null,
+      "description": "Minimum three-phase induction motor efficiency class (IS 12615): IE2/IE3/IE4 encoded as 2/3/4",
+      "parameter": "motor_ie_class",
+      "unit": "IE class",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 2, "ecbc_plus": 3, "super_ecbc": 4}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "motor_oversizing_cap",
+      "clause": "7.2.2",
+      "table": null,
+      "description": "Motor rating shall not exceed 20% above the calculated maximum load served",
+      "parameter": "motor_oversize_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 20.0, "ecbc_plus": 20.0, "super_ecbc": 20.0}},
+      "significance": "minor",
+      "verified": false
+    },
+    {
+      "id": "dg_set_star_rating",
+      "clause": "7.2.3",
+      "table": null,
+      "description": "Minimum BEE star rating for DG sets (buildings > 20,000 m2 BUA; 3-star allowed if DG <15% of demand)",
+      "parameter": "dg_set_star_rating",
+      "unit": "stars",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 3, "ecbc_plus": 4, "super_ecbc": 5}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "power_factor",
+      "clause": "7.2.5",
+      "table": null,
+      "description": "Minimum maintained power factor at the point of connection (all 3-phase)",
+      "parameter": "power_factor",
+      "unit": "ratio",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc": 0.97, "ecbc_plus": 0.98, "super_ecbc": 0.99}},
+      "significance": "critical",
+      "verified": false
+    },
+    {
+      "id": "distribution_loss",
+      "clause": "7.2.6",
+      "table": null,
+      "description": "Maximum power distribution (cabling) losses as a share of total power usage",
+      "parameter": "distribution_loss_percent",
+      "unit": "%",
+      "operator": "<=",
+      "limits": {"all_zones": {"ecbc": 3.0, "ecbc_plus": 2.0, "super_ecbc": 1.0}},
+      "significance": "critical",
+      "verified": false
+    }
+  ]
+}

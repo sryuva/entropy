@@ -43,8 +43,9 @@ def test_all_stages_report(result):
     assert all(s.status in ("ok", "skipped") for s in result.stages)
 
 
-def test_checks_cover_three_chapters(result):
-    assert set(result.checks) == {"envelope", "lighting", "hvac"}
+def test_checks_cover_all_chapters(result):
+    assert set(result.checks) == {"envelope", "lighting", "hvac",
+                                  "electrical", "renewable"}
     assert sum(len(v) for v in result.checks.values()) >= 10
 
 

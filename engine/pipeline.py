@@ -65,6 +65,8 @@ def run_pipeline(building_file: Path, *, resolutions: Path | None = None,
     result.checks["envelope"] = check_envelope(building)
     result.checks["lighting"] = check_lighting(building)
     result.checks["hvac"] = check_chapter(building, "hvac.json", state=state)
+    result.checks["electrical"] = check_chapter(building, "electrical.json", state=state)
+    result.checks["renewable"] = check_chapter(building, "renewable.json", state=state)
 
     if simulate:
         try:

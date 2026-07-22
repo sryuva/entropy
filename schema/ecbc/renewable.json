@@ -1,0 +1,31 @@
+{
+  "$schema_version": "0.1.0",
+  "chapter": "7.2.8 - Renewable Energy Systems (ECBC+/Super ECBC)",
+  "source": "ECBC 2017 (BEE), clause 7.2.8 (Renewable Energy Systems), Tables 7-5 and 7-6. Transcribed from the HECBC 2022 primary document reproducing ECBC 2017, read 2026-07-22. Document: https://cdnbbsr.s3waas.gov.in/s3f80ff32e08a25270b5f252ce39522f72/uploads/2023/08/202308221565273768.pdf",
+  "numbering_note": "The Milestone brief referred to this as '§8'. In ECBC 2017 there is no numeric Chapter 8 - Chapter 8 is 'Definitions, Abbreviations and Acronyms'. Renewable energy requirements live in clause 7.2.8. This file is named renewable.json for clarity and cites the real 7.2.8 clauses.",
+  "verification_status": "SOURCED candidates, verified:false. Tier-based renewable contribution (Tables 7-5/7-6) encoded; the REGZ area rule and building-type-specific higher thresholds are flagged below rather than mis-encoded. Inputs via building.extras; missing -> NEEDS_DATA. Pending 2-person verification.",
+  "flagged_ambiguities": [
+    "Table 7-5/7-6 set a HIGHER contribution (3% ECBC+ / 6% Super) for large Star Hotel (>20,000 m2 AGA), Resort (>12,500 m2 AGA), University (>20,000 m2 AGA), and Business (>20,000 m2 AGA). The clause below encodes only the DEFAULT 'all building types except below' value (2%/4%). A building-type + area dimension is needed to apply the higher values; until then, large buildings of those types must be checked manually. DO NOT assume the default covers them.",
+    "clause 7.2.8.1 REGZ requires a dedicated zone >= min(25% of roof area, area needed to generate 1% of peak/connected load). This is a min() of two derived quantities and cannot be expressed as a single tier x limit; deferred (see clauses_deferred) rather than approximated."
+  ],
+  "clauses_deferred": [
+    {
+      "clause": "7.2.8.1",
+      "reason": "REGZ area = min(25% roof area, area for 1% of peak demand). Requires roof area + peak/connected load inputs and a min() computation; not a single numeric limit. Structural handling needed."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "renewable_contribution",
+      "clause": "7.2.8.1",
+      "table": "Table 7-5 / 7-6",
+      "description": "Minimum renewable contribution towards contract demand (default building types; large hotel/resort/university/business types require more - see flagged_ambiguities)",
+      "parameter": "renewable_contribution_percent",
+      "unit": "% of contract demand",
+      "operator": ">=",
+      "limits": {"all_zones": {"ecbc_plus": 2.0, "super_ecbc": 4.0}},
+      "significance": "critical",
+      "verified": false
+    }
+  ]
+}
