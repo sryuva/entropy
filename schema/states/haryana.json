@@ -1,10 +1,25 @@
 {
   "$schema_version": "0.1.0",
   "state": "haryana",
-  "source": "Haryana Energy Conservation Building Code (HECBC 2022), HAREDA (Haryana New & Renewable Energy Department). Notified since 2016, updated 2022. Reference: hareda.gov.in/ecbc-and-ens-buildings/",
-  "verification_status": "STUB - notification identified and citable; values pending transcription from the official HECBC 2022 document + 2-person verification. DO NOT add values without the document open.",
   "notified": true,
-  "notes": "Pilot state (covers Gurugram / NCR commercial activity). Full HECBC 2022 text hosted at cdnbbsr.s3waas.gov.in per state site.",
+  "notification": {
+    "code_name": "Haryana Energy Conservation Building Code 2022 (HECBC 2022)",
+    "nodal_agency": "Department of New & Renewable Energy (DNRE) / Haryana Renewable Energy Development Agency (HAREDA)",
+    "adopts": "ECBC 2017 (BEE) technical requirements, adapted for Haryana",
+    "citation": "HECBC 2022, Govt. of Haryana (DNRE/HAREDA). Primary document: https://cdnbbsr.s3waas.gov.in/s3f80ff32e08a25270b5f252ce39522f72/uploads/2023/08/202308221565273768.pdf ; agency page: https://hareda.gov.in/ecbc-and-ens-buildings/"
+  },
+  "climate_zones": ["composite"],
+  "climate_zone_note": "All of Haryana lies in the Composite climate zone per the ECBC 2017 climate classification; every technical table in HECBC 2022 is given only for the Composite column.",
+  "applicability": {
+    "logic": "any-of",
+    "connected_load_kw_min": 100,
+    "contract_demand_kva_min": 120,
+    "conditioned_area_m2_min": 500,
+    "use": "commercial",
+    "citation": "HECBC 2022 purpose/applicability clause: applies to commercial buildings with connected load >=100 kW OR contract demand >=120 kVA OR conditioned area >=500 m2. The 500 m2 conditioned-area trigger is a Haryana addition over the national ECBC 2017 (>=100 kW / >=120 kVA)."
+  },
+  "numeric_deltas_from_ecbc2017": "none",
+  "verification_status": "SOURCED (candidate, verified:false). Administrative facts (composite climate zone, applicability thresholds, nodal agency) transcribed from the HECBC 2022 primary document. HECBC 2022 reproduces the national ECBC 2017 envelope/HVAC/lighting tables (HECBC Tables 4-4 through 4-9 read directly; Composite wall U-factors 0.40/0.34/0.22 match schema/ecbc/envelope.json exactly), so there are no state-specific numeric limit changes to encode. overrides is intentionally empty. Pending 2-person verification via `entropy verify-schema`.",
   "overrides": [],
   "additional_clauses": []
 }

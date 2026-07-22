@@ -59,6 +59,8 @@ def main(argv: list[str] | None = None) -> int:
     add_verify_parser(sub)
     from costdb.ingest import add_quote_parser, cmd_quote
     add_quote_parser(sub)
+    from engine.verify_status import add_verify_status_parser, cmd_verify_status
+    add_verify_status_parser(sub)
 
     args = p.parse_args(argv)
 
@@ -68,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_verify(args)
     if args.cmd == "quote":
         return cmd_quote(args)
+    if args.cmd == "verify-status":
+        return cmd_verify_status(args)
 
     if args.cmd == "check":
         data = json.loads(args.building_json.read_text())

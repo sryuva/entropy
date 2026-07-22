@@ -37,6 +37,28 @@ def test_pilot_state_stubs_have_no_values_yet():
     states_dir = Path(__file__).resolve().parent.parent / "schema" / "states"
     for name in ("haryana", "maharashtra", "gujarat", "telangana", "karnataka"):
         data = json.loads((states_dir / f"{name}.json").read_text())
+        # No numeric override values may exist without a per-value transcription
+        # + 2-person check; these states currently carry no numeric deltas.
         assert data["overrides"] == [], f"{name} has values without transcription!"
         assert data["additional_clauses"] == []
-        assert "source" in data and data["source"]
+        # Every state file must carry a citation, either the legacy top-level
+        # `source` (stubs) or the structured `notification.citation` (sourced).
+        citation = data.get("source") or data.get("notification", {}).get("citation")
+        assert citation, f"{name} has no citation"
+
+
+def test_sourced_states_declare_no_numeric_deltas():
+    """Haryana/Karnataka/Telangana are sourced and explicitly adopt ECBC 2017
+    with no numeric limit changes. If someone later adds override values, they
+    must also change numeric_deltas_from_ecbc2017 away from a 'none' string,
+    which forces a conscious, cited decision."""
+    states_dir = Path(__file__).resolve().parent.parent / "schema" / "states"
+    for name in ("haryana", "karnataka", "telangana"):
+        data = json.loads((states_dir / f"{name}.json").read_text())
+        deltas = data.get("numeric_deltas_from_ecbc2017", "")
+        if data["overrides"]:
+            assert "none" not in deltas.lower(), (
+                f"{name} has overrides but still claims no numeric deltas")
+        else:
+            assert "none" in deltas.lower()
+        assert data.get("applicability", {}).get("citation")

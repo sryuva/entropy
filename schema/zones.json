@@ -3,50 +3,230 @@
   "source": "ECBC 2017 (BEE), climate zone classification per ECBC 2017 / NBC 2016 climate map",
   "verification_status": "DRAFT - every mapping must be verified against the official ECBC 2017 Appendix by two reviewers before client use",
   "zones": {
-    "hot_dry": {"name": "Hot-Dry"},
-    "warm_humid": {"name": "Warm-Humid"},
-    "composite": {"name": "Composite"},
-    "temperate": {"name": "Temperate"},
-    "cold": {"name": "Cold"}
+    "hot_dry": {
+      "name": "Hot-Dry"
+    },
+    "warm_humid": {
+      "name": "Warm-Humid"
+    },
+    "composite": {
+      "name": "Composite"
+    },
+    "temperate": {
+      "name": "Temperate"
+    },
+    "cold": {
+      "name": "Cold"
+    }
   },
   "cities": {
-    "ahmedabad": {"zone": "hot_dry", "verified": false},
-    "jodhpur": {"zone": "hot_dry", "verified": false},
-    "jaisalmer": {"zone": "hot_dry", "verified": false},
-    "bikaner": {"zone": "hot_dry", "verified": false},
-    "jaipur": {"zone": "hot_dry", "verified": false},
-    "rajkot": {"zone": "hot_dry", "verified": false},
-    "surat": {"zone": "hot_dry", "verified": false},
-    "mumbai": {"zone": "warm_humid", "verified": false},
-    "chennai": {"zone": "warm_humid", "verified": false},
-    "kolkata": {"zone": "warm_humid", "verified": false},
-    "bhubaneswar": {"zone": "warm_humid", "verified": false},
-    "kochi": {"zone": "warm_humid", "verified": false},
-    "thiruvananthapuram": {"zone": "warm_humid", "verified": false},
-    "goa": {"zone": "warm_humid", "verified": false},
-    "visakhapatnam": {"zone": "warm_humid", "verified": false},
-    "mangaluru": {"zone": "warm_humid", "verified": false},
-    "guwahati": {"zone": "warm_humid", "verified": false},
-    "delhi": {"zone": "composite", "verified": false},
-    "gurugram": {"zone": "composite", "verified": false},
-    "noida": {"zone": "composite", "verified": false},
-    "lucknow": {"zone": "composite", "verified": false},
-    "kanpur": {"zone": "composite", "verified": false},
-    "prayagraj": {"zone": "composite", "verified": false},
-    "patna": {"zone": "composite", "verified": false},
-    "bhopal": {"zone": "composite", "verified": false},
-    "indore": {"zone": "composite", "verified": false},
-    "nagpur": {"zone": "composite", "verified": false},
-    "hyderabad": {"zone": "composite", "verified": false},
-    "chandigarh": {"zone": "composite", "verified": false},
-    "pilani": {"zone": "composite", "verified": false},
-    "bengaluru": {"zone": "temperate", "verified": false},
-    "pune": {"zone": "temperate", "verified": false},
-    "dehradun": {"zone": "temperate", "verified": false},
-    "shimla": {"zone": "cold", "verified": false},
-    "srinagar": {"zone": "cold", "verified": false},
-    "leh": {"zone": "cold", "verified": false},
-    "gangtok": {"zone": "cold", "verified": false},
-    "shillong": {"zone": "cold", "verified": false}
-  }
+    "ahmedabad": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "jodhpur": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "jaisalmer": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "bikaner": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "jaipur": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "rajkot": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "surat": {
+      "zone": "hot_dry",
+      "verified": false
+    },
+    "mumbai": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "chennai": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "kolkata": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "bhubaneswar": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "kochi": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "thiruvananthapuram": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "goa": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "visakhapatnam": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "mangaluru": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "guwahati": {
+      "zone": "warm_humid",
+      "verified": false
+    },
+    "delhi": {
+      "zone": "composite",
+      "verified": false
+    },
+    "gurugram": {
+      "zone": "composite",
+      "verified": false
+    },
+    "noida": {
+      "zone": "composite",
+      "verified": false
+    },
+    "lucknow": {
+      "zone": "composite",
+      "verified": false
+    },
+    "kanpur": {
+      "zone": "composite",
+      "verified": false
+    },
+    "prayagraj": {
+      "zone": "composite",
+      "verified": false
+    },
+    "patna": {
+      "zone": "composite",
+      "verified": false
+    },
+    "bhopal": {
+      "zone": "composite",
+      "verified": false
+    },
+    "indore": {
+      "zone": "composite",
+      "verified": false
+    },
+    "nagpur": {
+      "zone": "composite",
+      "verified": false
+    },
+    "hyderabad": {
+      "zone": "composite",
+      "verified": false
+    },
+    "chandigarh": {
+      "zone": "composite",
+      "verified": false
+    },
+    "pilani": {
+      "zone": "composite",
+      "verified": false
+    },
+    "bengaluru": {
+      "zone": "temperate",
+      "verified": false
+    },
+    "pune": {
+      "zone": "temperate",
+      "verified": false
+    },
+    "dehradun": {
+      "zone": "temperate",
+      "verified": false
+    },
+    "shimla": {
+      "zone": "cold",
+      "verified": false
+    },
+    "srinagar": {
+      "zone": "cold",
+      "verified": false
+    },
+    "leh": {
+      "zone": "cold",
+      "verified": false
+    },
+    "gangtok": {
+      "zone": "cold",
+      "verified": false
+    },
+    "shillong": {
+      "zone": "cold",
+      "verified": false
+    },
+    "gurgaon": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "faridabad": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "panipat": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "hisar": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "mangalore": {
+      "zone": "warm_humid",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "hubli": {
+      "zone": "hot_dry",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "hubballi": {
+      "zone": "hot_dry",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "gulbarga": {
+      "zone": "hot_dry",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "kalaburagi": {
+      "zone": "hot_dry",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "warangal": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    },
+    "karimnagar": {
+      "zone": "composite",
+      "verified": false,
+      "source": "ECBC 2017 (BEE) climate classification / NBC climate zone map. Added for Haryana/Karnataka/Telangana pilot coverage (Milestone 4). verified:false pending 2-person check."
+    }
+  },
+  "notes": ""
 }

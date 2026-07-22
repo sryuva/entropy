@@ -1,9 +1,25 @@
 {
   "$schema_version": "0.1.0",
   "state": "karnataka",
-  "source": "Karnataka ECBC notification",
-  "verification_status": "STUB - structure only; every value must be filled and verified from the official state notification before use",
   "notified": true,
+  "notification": {
+    "code_name": "Karnataka Energy Conservation Building Code (KAECBC)",
+    "nodal_agency": "Karnataka Renewable Energy Development Ltd (KREDL) / Bureau of Energy Efficiency state designated agency",
+    "adopts": "ECBC 2017 (BEE) technical requirements",
+    "citation": "Karnataka state ECBC adoption (KAECBC), notified under the Energy Conservation Act 2001. See UDIT/BEE ECBC state adoption records: https://udit.beeindia.gov.in/ecbc-commercial-buildings-programme/ . NOTE: full state gazette not yet transcribed line-by-line."
+  },
+  "climate_zones": ["temperate", "warm_humid", "hot_dry", "composite"],
+  "climate_zone_note": "Karnataka spans multiple ECBC climate zones: Bengaluru = Temperate; coastal (Mangalore) = Warm-Humid; north interior (Hubli, Kalaburagi/Gulbarga) = Hot-Dry; parts = Composite. City-level assignments live in schema/zones.json (each verified:false with source).",
+  "applicability": {
+    "logic": "any-of",
+    "connected_load_kw_min": 100,
+    "contract_demand_kva_min": 120,
+    "conditioned_area_m2_min": 500,
+    "use": "commercial",
+    "citation": "KAECBC applicability: commercial buildings with connected load >=100 kW OR contract demand >=120 kVA OR conditioned area >=500 m2 (per BEE/state adoption summaries). CONFIRM against the Karnataka state gazette before treating as final."
+  },
+  "numeric_deltas_from_ecbc2017": "none identified",
+  "verification_status": "SOURCED (candidate, verified:false). Notification existence, nodal treatment, applicability, and multi-zone climate classification sourced from BEE/state adoption records; Karnataka adopts the national ECBC 2017 technical limits (no state numeric amendments identified). The full state gazette has NOT yet been transcribed clause-by-clause, so applicability numbers are marked for confirmation. overrides intentionally empty. Pending 2-person verification.",
   "overrides": [],
   "additional_clauses": []
 }

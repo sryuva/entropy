@@ -1,9 +1,26 @@
 {
   "$schema_version": "0.1.0",
   "state": "telangana",
-  "source": "Telangana State Energy Conservation Building Code notification (TSECBC)",
-  "verification_status": "STUB - structure only; every value must be filled and verified from the official state notification before use",
   "notified": true,
+  "notification": {
+    "code_name": "Telangana State Energy Conservation Building Code (TSECBC)",
+    "nodal_agency": "Telangana State Renewable Energy Development Corporation (TSREDCO/TGREDCO)",
+    "adopts": "ECBC 2017 (BEE) technical requirements (Telangana was an early adopter, 2014, refreshed to ECBC 2017)",
+    "citation": "TSECBC adopted via G.O. on ECBC, Govt. of Telangana. Primary refs: https://tgredco.telangana.gov.in/PDFs/ECBC/1_GO_30_on_ECBC.pdf and TSECBC document https://sdgknowledgehub.undp.org.in/wp-content/uploads/2023/04/ENERGY-CONSERVATION_TELANGANA_ECBC-FOR-COMMERCIAL-BUILDINGS.pdf . Compliance enforced through GHMC/ULB DPMS."
+  },
+  "climate_zones": ["composite"],
+  "climate_zone_note": "Hyderabad and most of Telangana lie in the Composite climate zone per the ECBC 2017 climate classification.",
+  "applicability": {
+    "logic": "any-of",
+    "connected_load_kw_min": 100,
+    "contract_demand_kva_min": 120,
+    "plot_area_m2_min": 1000,
+    "built_up_area_m2_min": 2000,
+    "use": "commercial / non-residential",
+    "citation": "TSECBC applies to commercial and non-residential buildings on a plot area >1000 m2 OR built-up area >2000 m2, in addition to the national connected-load/contract-demand triggers (>=100 kW / >=120 kVA). The plot/built-up-area triggers are a Telangana-specific applicability widening. CONFIRM exact wording against G.O. 30 gazette."
+  },
+  "numeric_deltas_from_ecbc2017": "none identified",
+  "verification_status": "SOURCED (candidate, verified:false). Notification (G.O. 30), nodal agency, composite climate zone, and the Telangana-specific plot/built-up-area applicability sourced from state and UNDP records. Telangana adopts the national ECBC 2017 technical limits (no state numeric amendments identified). Applicability wording marked for gazette confirmation. overrides intentionally empty. Pending 2-person verification.",
   "overrides": [],
   "additional_clauses": []
 }
