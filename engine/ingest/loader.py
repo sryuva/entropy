@@ -18,10 +18,28 @@ def load_building(path: Path) -> Building:
         return Building(**json.loads(path.read_text()))
     if suffix == ".ifc":
         return _load_ifc(path)
-    raise ValueError(
-        f"Unsupported input '{suffix}'. v0 accepts .json and .ifc; "
-        "DWG/PDF extraction lands in Sprint 1."
-    )
+    raise ValueError(_unsupported_message(suffix))
+
+
+# Actionable, format-specific guidance. Grounded in what real files yield:
+# a Revit .rvt is a closed binary (no offline parser), and a CAD-exported PDF
+# is frequently a rendered raster with zero extractable geometry - so we refuse
+# rather than OCR-guess dimensions from pixels (see docs/decisions/).
+def _unsupported_message(suffix: str) -> str:
+    guidance = {
+        ".rvt": "Revit's native format cannot be parsed offline. In Revit: "
+                "File > Export > IFC (IFC 2x3 or IFC4), then run Entropy on the "
+                ".ifc - which goes end to end (checks + 3D view).",
+        ".rfa": "Revit family files carry no building. Export the project as IFC.",
+        ".dwg": "DWG is a closed Autodesk binary. Export DXF from your CAD tool "
+                "(planned via ezdxf) or export IFC. See docs/decisions/dwg-pdf-ingestion.md.",
+        ".pdf": "PDF drawings are frequently rendered images with NO extractable "
+                "geometry or dimensions (confirmed on real CAD exports). Entropy "
+                "will not guess dimensions from pixels. Supply IFC/DXF, or enter "
+                "values through the gap file with sources.",
+    }
+    tip = guidance.get(suffix, "v0 accepts .json and .ifc.")
+    return f"Unsupported input '{suffix}'. {tip}"
 
 
 def _load_ifc(path: Path) -> Building:

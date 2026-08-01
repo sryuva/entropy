@@ -31,6 +31,25 @@ ingestion already follows.
 > viral case study has no verifiable source. **Do not build on it yet.** Full
 > analysis: `docs/intel/kimi-k3-blender-mcp-mep-2026-08-01.md`.
 
+## Empirical check (2026-08-01): a real Revit PDF + RVT
+
+Tested two real files (a Q-CAD Revit 2015 office sample: `arch5_revit.pdf` +
+`.rvt`). Findings that confirm this decision:
+
+- The **PDF**, though PostScript-generated from Revit (not a phone scan), had
+  **0 text characters, no fonts, no meaningful vector paths - just 42 raster
+  image tiles** on a 36x24" sheet. It is a rendered *picture* of a 3D view, not
+  a dimensioned drawing. There was nothing to extract. This is precisely why we
+  refuse to treat PDFs as an automated dimension source: "vector PDF" is not a
+  safe assumption even from CAD.
+- The **RVT** is an OLE2 compound binary. We can read `BasicFileInfo` (Revit
+  version) and a tiny embedded preview thumbnail, but **not the model geometry**
+  - there is no open offline RVT parser. The correct path is IFC export from
+  Revit (one click), which Entropy then ingests end to end.
+
+Loader now refuses `.rvt/.rfa/.dwg/.pdf` with format-specific, actionable
+guidance instead of a generic error.
+
 ## DWG
 
 - DWG is a **proprietary, closed Autodesk binary** format that changes with each

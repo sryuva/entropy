@@ -71,3 +71,16 @@ def test_identity_resolution_sets_fields_and_requires_source(tmp_path):
     b2, notes = apply_resolutions(load_building(IFC), good)
     assert b2.city == "delhi" and b2.building_type == "office"
     assert len(notes) == 2
+
+
+# -- unsupported formats refuse with actionable, format-specific guidance -----
+def test_unsupported_formats_give_actionable_refusal(tmp_path):
+    from engine.ingest.loader import load_building
+    cases = {
+        "x.rvt": "Export",       # -> IFC export from Revit
+        "x.dwg": "DXF",          # -> export DXF
+        "x.pdf": "not guess",    # -> won't OCR-guess dimensions
+    }
+    for fname, needle in cases.items():
+        with pytest.raises(ValueError, match=needle):
+            load_building(tmp_path / fname)
