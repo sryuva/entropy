@@ -88,6 +88,13 @@ def run_pipeline(building_file: Path, *, resolutions: Path | None = None,
             result.simulation_note = str(exc)
             result.stages.append(StageResult("simulate", "skipped", str(exc)))
             progress(f"      simulation skipped: {exc}")
+        except Exception as exc:  # noqa: BLE001 - sim failure must not lose the report
+            # A simulation runtime failure (e.g. EnergyPlus error) must fail
+            # LOUDLY but must not discard the compliance checks, which are
+            # computed independently. Surface it; keep the deliverable.
+            result.simulation_note = f"Simulation FAILED: {exc}"
+            result.stages.append(StageResult("simulate", "failed", str(exc)))
+            progress(f"      simulation FAILED (checks unaffected): {exc}")
     else:
         result.simulation_note = "Simulation disabled for this run."
         result.stages.append(StageResult("simulate", "skipped", "disabled"))

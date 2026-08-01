@@ -25,6 +25,15 @@ from pathlib import Path
 from engine.models import Building
 from engine.simulate.runner import find_energyplus, SimulationNotAvailable
 
+def _idf_safe(text: str) -> str:
+    """IDF is a comma/semicolon-delimited format; a comma, semicolon,
+    or '!' inside a string field silently splits it into extra fields and
+    corrupts the object (real IFC building names often contain commas).
+    Replace those characters before writing any IDF string field."""
+    cleaned = text.replace(",", " ").replace(";", " ").replace("!", " ")
+    return " ".join(cleaned.split()) or "Building"
+
+
 V0_ASSUMPTIONS = {
     "equipment_w_m2": 10.0,
     "occupancy_m2_per_person": 10.0,
@@ -84,7 +93,7 @@ def build_idf(building: Building, out_dir: Path,
     length = ar * width                      # x
 
     idf.newidfobject("VERSION", Version_Identifier="26.1")
-    idf.newidfobject("BUILDING", Name=building.name, Terrain="City",
+    idf.newidfobject("BUILDING", Name=_idf_safe(building.name), Terrain="City",
                      Solar_Distribution="FullExterior")
     idf.newidfobject("GLOBALGEOMETRYRULES", Starting_Vertex_Position="UpperLeftCorner",
                      Vertex_Entry_Direction="Counterclockwise",
@@ -241,7 +250,7 @@ def build_idf(building: Building, out_dir: Path,
                      Reporting_Frequency="Hourly")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{building.name.lower().replace(' ', '-')}.idf"
+    path = out_dir / f"{_idf_safe(building.name).lower().replace(' ', '-')}.idf"
     idf.saveas(str(path))
     return path
 
@@ -289,7 +298,7 @@ def build_idf_multizone(building: Building, out_dir: Path,
     idf.new()
 
     idf.newidfobject("VERSION", Version_Identifier="26.1")
-    idf.newidfobject("BUILDING", Name=building.name, Terrain="City",
+    idf.newidfobject("BUILDING", Name=_idf_safe(building.name), Terrain="City",
                      Solar_Distribution="FullExterior")
     idf.newidfobject("GLOBALGEOMETRYRULES",
                      Starting_Vertex_Position="UpperLeftCorner",
@@ -446,6 +455,6 @@ def build_idf_multizone(building: Building, out_dir: Path,
                          Reporting_Frequency="Hourly")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{building.name.lower().replace(' ', '-')}-multizone.idf"
+    path = out_dir / f"{_idf_safe(building.name).lower().replace(' ', '-')}-multizone.idf"
     idf.saveas(str(path))
     return path
