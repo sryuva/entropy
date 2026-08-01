@@ -24,6 +24,13 @@ envelope U-factors / SHGC / areas we need, so every path must produce
 `NEEDS_DATA` for anything it cannot read exactly — the same contract IFC
 ingestion already follows.
 
+> **Watch-item (2026-08-01):** an LLM-via-MCP "read blueprint photos → 3D model"
+> workflow (Kimi K3 + Blender MCP) is circulating as a possible
+> blueprint-to-model front-end. It is a *potential* future ingestion path, but
+> its engineering accuracy is **unproven** (Blender is mesh/viz, not BIM) and the
+> viral case study has no verifiable source. **Do not build on it yet.** Full
+> analysis: `docs/intel/kimi-k3-blender-mcp-mep-2026-08-01.md`.
+
 ## DWG
 
 - DWG is a **proprietary, closed Autodesk binary** format that changes with each
