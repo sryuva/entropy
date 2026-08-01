@@ -42,3 +42,32 @@ def test_pipeline_runs_with_explicit_zone(tmp_path):
     needs = sum(1 for v in res.checks.values() for c in v
                 if c.verdict.value == "NEEDS_DATA")
     assert total >= 10 and needs >= 8       # honest: no data, no verdicts
+
+
+# -- Milestone: location + building_type resolvable so an IFC run completes ---
+def test_ifc_gaps_include_identity_fields():
+    from engine.ingest.resolve import gaps
+    b = load_building(IFC)
+    params = {g["parameter"] for g in gaps(b)}
+    assert "city" in params            # was the blocker: zone can't be guessed
+    assert "building_type" in params
+
+
+def test_identity_resolution_sets_fields_and_requires_source(tmp_path):
+    import json
+    from engine.ingest.resolve import apply_resolutions
+    b = load_building(IFC)
+    # value without source is rejected (provenance required, same as any value)
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"resolutions": [
+        {"parameter": "city", "value": "delhi", "source": ""}]}))
+    with pytest.raises(ValueError, match="source"):
+        apply_resolutions(load_building(IFC), bad)
+    # with source, city + building_type are set on the building
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps({"resolutions": [
+        {"parameter": "city", "value": "delhi", "source": "site plan"},
+        {"parameter": "building_type", "value": "office", "source": "brief"}]}))
+    b2, notes = apply_resolutions(load_building(IFC), good)
+    assert b2.city == "delhi" and b2.building_type == "office"
+    assert len(notes) == 2

@@ -36,9 +36,29 @@ KNOWN_PARAMETERS = {
 ENVELOPE_FIELDS = set(BuildingEnvelope.model_fields)
 
 
+# Identity fields that an IFC export usually does NOT carry but the checks
+# require. They are resolved the same way as parameters (value + source), so an
+# IFC can be taken all the way through the pipeline without hand-editing JSON.
+IDENTITY_FIELDS = {
+    "city": "Project city / location - selects the ECBC climate zone "
+            "(from the site plan / project brief)",
+    "building_type": "Building type slug per schema/ecbc/lighting.json "
+                     "(e.g. office, hotel, hospital) - drives the lighting check",
+}
+
+
 def gaps(building: Building) -> list[dict]:
     """List every consumable parameter the building is missing."""
     out = []
+    # Identity gaps first: without a location the climate zone is unknown, and
+    # the pipeline (correctly) refuses to guess it.
+    if not (building.city or "").strip():
+        out.append({"parameter": "city", "prompt": IDENTITY_FIELDS["city"],
+                    "value": None, "source": ""})
+    if not building.building_type:
+        out.append({"parameter": "building_type",
+                    "prompt": IDENTITY_FIELDS["building_type"],
+                    "value": None, "source": ""})
     extras = building.extras or {}
     for param, prompt in KNOWN_PARAMETERS.items():
         if param in ENVELOPE_FIELDS:
@@ -75,14 +95,16 @@ def apply_resolutions(building: Building, path: Path) -> tuple[Building, list[st
         source = (res.get("source") or "").strip()
         if value is None:
             continue
-        if param not in KNOWN_PARAMETERS:
+        if param not in KNOWN_PARAMETERS and param not in IDENTITY_FIELDS:
             raise ValueError(f"Unknown parameter in resolutions: '{param}'")
         if not source:
             raise ValueError(
                 f"Resolution for '{param}' has a value but no source. "
                 "Provenance is required - name the drawing/datasheet."
             )
-        if param in ENVELOPE_FIELDS:
+        if param in IDENTITY_FIELDS:
+            setattr(building, param, value)
+        elif param in ENVELOPE_FIELDS:
             setattr(building.envelope, param, value)
         else:
             extras[param] = value

@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="write report to file (default: workdir/report.txt)")
     r.add_argument("--html", type=Path, default=None,
                    help="also write an HTML report to this path")
+    r.add_argument("--view", type=Path, default=None,
+                   help="also write a 3D model viewer (requires an IFC input)")
 
     from engine.review.cli_review import add_review_parser, cmd_review
     add_review_parser(sub)
@@ -134,9 +136,35 @@ def main(argv: list[str] | None = None) -> int:
             args.html.parent.mkdir(parents=True, exist_ok=True)
             args.html.write_text(render_html(res))
             print(f"[deliver] HTML report written to {args.html}")
+        if args.view:
+            _emit_view(res, args)
         return 0
 
     return 1
+
+
+def _emit_view(res, args) -> None:
+    """Emit the 3D viewer with the compliance summary, when geometry exists."""
+    from engine.models import Verdict
+    if args.building_file.suffix.lower() != ".ifc":
+        print("[view] skipped: 3D view needs an IFC input (run on the .ifc, "
+              "with --resolutions for location + values).")
+        return
+    allc = [c for v in res.checks.values() for c in v]
+    n = {v: sum(c.verdict is v for c in allc) for v in
+         (Verdict.PASS, Verdict.FAIL, Verdict.NEEDS_DATA)}
+    summary = [f"{n[Verdict.PASS]} pass · {n[Verdict.FAIL]} deviation(s) "
+               f"· {n[Verdict.NEEDS_DATA]} awaiting data"]
+    devs = [c.clause_ref for c in allc if c.verdict is Verdict.FAIL][:4]
+    if devs:
+        summary.append("Deviations: " + ", ".join(devs))
+    summary.append("DRAFT — not stamped, not for submission")
+    from engine.viz.model3d import build_viewer
+    args.view.parent.mkdir(parents=True, exist_ok=True)
+    info = build_viewer(args.building_file, args.view,
+                        title=res.building.name, summary_lines=summary)
+    print(f"[deliver] 3D view written to {args.view} "
+          f"({info['elements']} elements; {info['counts']})")
 
 
 if __name__ == "__main__":
