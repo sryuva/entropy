@@ -61,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     add_quote_parser(sub)
     from engine.verify_status import add_verify_status_parser, cmd_verify_status
     add_verify_status_parser(sub)
+    v = sub.add_parser("view", help="3D viewer of an ingested IFC model")
+    v.add_argument("ifc_file", type=Path)
+    v.add_argument("--out", type=Path, default=None)
 
     args = p.parse_args(argv)
 
@@ -72,6 +75,15 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_quote(args)
     if args.cmd == "verify-status":
         return cmd_verify_status(args)
+    if args.cmd == "view":
+        from engine.viz.model3d import build_viewer
+        out = args.out or args.ifc_file.with_suffix(".viewer.html")
+        info = build_viewer(args.ifc_file, out, title=args.ifc_file.stem)
+        print(f"3D viewer written to {out}")
+        print(f"  {info['elements']} elements meshed"
+              + (f", {info['skipped']} skipped" if info['skipped'] else ""))
+        print(f"  disciplines: {info['counts']}")
+        return 0
 
     if args.cmd == "check":
         data = json.loads(args.building_json.read_text())
