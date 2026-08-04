@@ -13,6 +13,7 @@ dependencies = [
 dev = ["pytest>=8.0", "pypdf>=4.0"]   # pypdf: text extraction in report tests
 simulate = ["eppy>=0.5.63"]        # EnergyPlus IDF scripting
 ingest = ["ifcopenshell>=0.8"]     # IFC parsing
+ingest-cad = ["ezdxf>=1.1"]        # DXF parsing (DWG via external ODA File Converter)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

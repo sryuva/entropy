@@ -78,7 +78,7 @@ def test_unsupported_formats_give_actionable_refusal(tmp_path):
     from engine.ingest.loader import load_building
     cases = {
         "x.rvt": "Export",       # -> IFC export from Revit
-        "x.dwg": "DXF",          # -> export DXF
+        "x.rfa": "IFC",          # -> family carries no building
         "x.pdf": "not guess",    # -> won't OCR-guess dimensions
     }
     for fname, needle in cases.items():

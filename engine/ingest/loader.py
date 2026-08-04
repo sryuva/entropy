@@ -18,6 +18,9 @@ def load_building(path: Path) -> Building:
         return Building(**json.loads(path.read_text()))
     if suffix == ".ifc":
         return _load_ifc(path)
+    if suffix in (".dxf", ".dwg"):
+        from engine.ingest.dxf import load_dxf
+        return load_dxf(path)
     raise ValueError(_unsupported_message(suffix))
 
 
@@ -31,8 +34,6 @@ def _unsupported_message(suffix: str) -> str:
                 "File > Export > IFC (IFC 2x3 or IFC4), then run Entropy on the "
                 ".ifc - which goes end to end (checks + 3D view).",
         ".rfa": "Revit family files carry no building. Export the project as IFC.",
-        ".dwg": "DWG is a closed Autodesk binary. Export DXF from your CAD tool "
-                "(planned via ezdxf) or export IFC. See docs/decisions/dwg-pdf-ingestion.md.",
         ".pdf": "PDF drawings are frequently rendered images with NO extractable "
                 "geometry or dimensions (confirmed on real CAD exports). Entropy "
                 "will not guess dimensions from pixels. Supply IFC/DXF, or enter "

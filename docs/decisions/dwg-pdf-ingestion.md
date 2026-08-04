@@ -1,7 +1,7 @@
 # Decision: DWG / PDF ingestion approach (Milestone 4, P2)
 
-Status: **recommendation — no parsing code written yet** (per milestone non-goal).
-Date: 2026-07-22.
+Status: **DXF/DWG ingestion is LIVE** (`engine/ingest/dxf.py`).
+Date: 2026-07-22. Updated 2026-08-04 after building it against a real project.
 
 We promise IFC / DWG / PDF. IFC is live (IfcOpenShell). This note decides how to
 approach the other two before writing any code, because the naive reading of
@@ -23,6 +23,34 @@ This keeps the honesty rule intact: none of these formats reliably yield the
 envelope U-factors / SHGC / areas we need, so every path must produce
 `NEEDS_DATA` for anything it cannot read exactly — the same contract IFC
 ingestion already follows.
+
+## Update (2026-08-04): built + the DWG converter question, settled empirically
+
+DXF ingestion is now live in `engine/ingest/dxf.py` (ezdxf, `.[ingest-cad]`
+extra), wired into `load_building`, covered by `tests/test_dxf_ingest.py`. It
+reads geometry + layers + units and logs a truthful layer inventory; it does
+**not** auto-compute WWR/areas (that needs a human-confirmed layer map), so every
+value stays `NEEDS_DATA` exactly like the IFC path. City is never defaulted.
+
+The open question was *which* converter turns closed DWG into DXF. We tested both
+on a real 189-DWG architecture project (a resort scheme delivered as DWG + PDF,
+the exact real-world case):
+
+- **LibreDWG** (`brew install libredwg`, GPL) — converted the files but only
+  **1 of 7** top-level DWGs produced a DXF that ezdxf could parse; the other 6
+  came out malformed (missing EOF, duplicate symbol-table handles) beyond even
+  `ezdxf.recover`. Confirms the "incomplete, version-sensitive" warning above.
+  Kept only as a weak first-try; not the primary path.
+- **ODA File Converter** (free, opendesign.com/guestfiles) — **7 of 7** clean
+  parse on the same files, including a 10K-entity master plan and a 17K-entity
+  xref. This is the reliable primitive. It is a **local preprocessing tool** the
+  user runs (macOS needs the cocoa GUI session; no `offscreen` Qt plugin ships),
+  so there is **no GPL/licensing entanglement in Entropy's codebase** — we never
+  bundle or link it. The loader auto-locates it (or `ENTROPY_ODA_CONVERTER`) and
+  raises an actionable error if it is missing.
+
+Decision: **DWG path = ODA File Converter (external) → ezdxf**, LibreDWG as a
+fallback only. The "no free/no-account DWG path" blocker is closed.
 
 > **Watch-item (2026-08-01):** an LLM-via-MCP "read blueprint photos → 3D model"
 > workflow (Kimi K3 + Blender MCP) is circulating as a possible
