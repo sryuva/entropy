@@ -21,14 +21,14 @@ def _limit_for(clause: dict, zone: str, level: str) -> float | None:
     return per_zone.get(level)
 
 
-def _applies(clause: dict, building: Building) -> bool:
+def _applies(clause: dict, building: Building) -> bool | None:
     cond = clause.get("applies_if")
     if not cond:
         return True
     for param, tests in cond.items():
         actual = getattr(building.envelope, param, None)
         if actual is None:
-            return True  # can't disprove applicability -> check runs, may NEEDS_DATA
+            return None  # applicability itself needs data
         for op, threshold in tests.items():
             if op == "<=" and not actual <= threshold:
                 return False
@@ -44,13 +44,16 @@ def check_envelope(building: Building) -> list[ClauseCheck]:
 
     results: list[ClauseCheck] = []
     for clause in schema["clauses"]:
-        if not _applies(clause, building):
+        applies = _applies(clause, building)
+        if applies is False:
             verdict, limit, actual = Verdict.NOT_APPLICABLE, None, None
         else:
             limit = _limit_for(clause, zone, level)
             actual = getattr(building.envelope, clause["parameter"], None)
             if limit is None:
                 verdict = Verdict.NOT_APPLICABLE
+            elif applies is None:
+                verdict = Verdict.NEEDS_DATA
             elif actual is None:
                 verdict = Verdict.NEEDS_DATA
             else:

@@ -8,14 +8,14 @@ resolution without a source is rejected - provenance is part of the value.
 Flow:
   entropy gaps building.json          -> building.gaps.json (template)
   <human edits building.gaps.json: fills value + source per gap>
-  entropy run building.json --resolutions building.gaps.json
+  entropy check building.json --resolutions building.gaps.json
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from engine.models import Building, BuildingEnvelope
+from engine.models import Building, BuildingEnvelope, BuildingLighting
 
 # parameters the pipeline can consume, with human-facing prompts
 KNOWN_PARAMETERS = {
@@ -25,15 +25,12 @@ KNOWN_PARAMETERS = {
     "fenestration_shgc": "Window SHGC (from glazing datasheet)",
     "wwr_percent": "Window-to-wall ratio, percent (from elevations)",
     "srr_percent": "Skylight-to-roof ratio, percent (0 if no skylights)",
-    "lpd_w_m2": "Interior lighting power density, W/m2 (from lighting schedule)",
-    "unitary_ac_cop": "Unitary AC COP, W/W (from equipment datasheet)",
-    "chiller_cop": "Chiller COP, W/W (from equipment datasheet)",
-    "hvac_oversize_percent": "HVAC oversizing vs calculated load, percent",
-    "fan_w_per_cmh": "Fan power per unit airflow, W per m3/h",
-    "economizer_provided": "Air-side economizer provided? 1 yes / 0 no",
+    "interior_lpd_w_m2": "Interior lighting power density, W/m2 (from lighting schedule)",
 }
 
 ENVELOPE_FIELDS = set(BuildingEnvelope.model_fields)
+LIGHTING_FIELDS = set(BuildingLighting.model_fields)
+ALIASES = {"lpd_w_m2": "interior_lpd_w_m2"}
 
 
 # Identity fields that an IFC export usually does NOT carry but the checks
@@ -59,12 +56,13 @@ def gaps(building: Building) -> list[dict]:
         out.append({"parameter": "building_type",
                     "prompt": IDENTITY_FIELDS["building_type"],
                     "value": None, "source": ""})
-    extras = building.extras or {}
     for param, prompt in KNOWN_PARAMETERS.items():
         if param in ENVELOPE_FIELDS:
             have = getattr(building.envelope, param) is not None
+        elif param in LIGHTING_FIELDS:
+            have = getattr(building.lighting, param) is not None
         else:
-            have = extras.get(param) is not None
+            have = False
         if not have:
             out.append({"parameter": param, "prompt": prompt,
                         "value": None, "source": ""})
@@ -89,9 +87,9 @@ def apply_resolutions(building: Building, path: Path) -> tuple[Building, list[st
     """Merge a filled gap file into the building. Returns (building, notes)."""
     raw = json.loads(path.read_text())
     notes: list[str] = []
-    extras = dict(building.extras or {})
     for res in raw.get("resolutions", []):
         param, value = res.get("parameter"), res.get("value")
+        param = ALIASES.get(param, param)
         source = (res.get("source") or "").strip()
         if value is None:
             continue
@@ -106,8 +104,7 @@ def apply_resolutions(building: Building, path: Path) -> tuple[Building, list[st
             setattr(building, param, value)
         elif param in ENVELOPE_FIELDS:
             setattr(building.envelope, param, value)
-        else:
-            extras[param] = value
+        elif param in LIGHTING_FIELDS:
+            setattr(building.lighting, param, value)
         notes.append(f"{param} = {value} (source: {source})")
-    building.extras = extras or None
     return building, notes

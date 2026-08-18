@@ -1,44 +1,83 @@
 # Entropy
 
-**Permit-ready MEP compliance in 48 hours, not 6 weeks.**
+**Draft ECBC compliance checks from building inputs, with every verdict tied to a clause.**
 
-Entropy is an AI-assisted compliance pipeline for India's Energy Conservation
-Building Code (ECBC 2017). Drawings and building data go in; a clause-by-clause
-compliance report comes out — reviewed and stamped by a licensed engineer.
+Entropy is a small MVP for India's Energy Conservation Building Code
+(ECBC 2017). A manually filled building JSON goes in; a clause-by-clause
+draft compliance report comes out. Missing values are shown as `NEEDS_DATA`
+instead of being guessed.
 
-## Design principles
+This is not a permit submission package and it is not an engineer stamp. It is
+the deterministic checking layer that can support a licensed engineer's review.
 
-1. **Deterministic verdicts.** Pass/fail per clause is computed by code against
-   the machine-readable ECBC schema — never by an LLM. AI is used only for
-   input extraction and report drafting.
-2. **Every verdict cites its clause.** Each check line carries the ECBC 2017
-   clause and table reference so any engineer can audit it against the
-   printed code.
-3. **Golden fixtures.** Reference buildings with hand-calculated expected
-   results gate every change (`pytest`).
-4. **Engineer in the loop.** Every report carries the reviewing engineer's
-   name, licence number, and revision log. The stamp is the product.
+## MVP Scope
 
-## Layout
+Included:
 
-```
-schema/    machine-readable ECBC 2017 (the core asset)
-engine/    ingest -> simulate (EnergyPlus/eppy) -> check -> report
-tests/     golden fixtures
-examples/  sample building inputs
-```
+- Manual JSON intake for one building at a time
+- ECBC 2017 envelope checks
+- ECBC 2017 building-area lighting LPD check
+- Gap file flow for missing inputs, with source/provenance required
+- Text and browser-openable HTML draft reports
+- Basic physical validation for input values
 
-## Quick start
+Deliberately out of scope for this MVP:
+
+- EnergyPlus simulation
+- IFC/DXF/DWG/PDF ingestion
+- Cost database
+- Electrical, renewable, HVAC, and state-amendment automation
+- Engineer stamp workflow
+- Excel/PDF export
+- 3D model viewer
+
+## Quick Start
 
 ```bash
 pip install -e ".[dev]"
 pytest
-python -m engine.cli check examples/sample_building.json --zone composite
+
+python -m engine.cli check examples/sample_building.json --html out/report.html
 ```
 
-## Status
+Generate a blank intake template:
 
-Sprint 0. Envelope (§4) checks live; HVAC (§5) and lighting (§6) next.
-Schema values are drafted from ECBC 2017 and flagged `"verified": false`
-until independently verified against the official BEE publication by two
-team members. Do not deliver a client report from unverified values.
+```bash
+python -m engine.cli template --out examples/my_building.json
+```
+
+Find missing values:
+
+```bash
+python -m engine.cli gaps examples/my_building.json --out examples/my_building.gaps.json
+```
+
+Fill each gap with both `value` and `source`, then rerun:
+
+```bash
+python -m engine.cli check examples/my_building.json \
+  --resolutions examples/my_building.gaps.json \
+  --out out/report.txt \
+  --html out/report.html
+```
+
+## Layout
+
+```text
+schema/ecbc/          ECBC 2017 envelope + lighting rule data
+engine/check/         deterministic clause checkers
+engine/ingest/        gap/resolution flow
+engine/report/        text + HTML report renderers
+engine/cli.py         MVP commands
+examples/             sample building JSON
+tests/test_mvp.py     focused MVP tests
+```
+
+## Demo Story
+
+Use `examples/sample_building.json` to show a mostly passing office.
+Use `examples/skyline_one.json` to show a lighting-power deviation. Remove a
+value, run `gaps`, fill the source-backed resolution, and regenerate the report.
+
+The point of the MVP is simple: deterministic pass/fail/needs-data verdicts
+with clause citations, no hidden guessing.

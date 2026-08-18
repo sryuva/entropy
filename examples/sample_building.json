@@ -8,7 +8,8 @@
     "wall_u_w_m2k": 0.38,
     "fenestration_u_w_m2k": 2.8,
     "fenestration_shgc": 0.25,
-    "wwr_percent": 32.0
+    "wwr_percent": 32.0,
+    "srr_percent": 0.0
   },
   "lighting": {
     "interior_lpd_w_m2": 8.9

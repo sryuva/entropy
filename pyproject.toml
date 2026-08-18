@@ -1,20 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "entropy-engine"
 version = "0.1.0"
-description = "ECBC 2017 compliance pipeline: ingest -> simulate -> check -> report"
+description = "MVP ECBC 2017 draft compliance checker: manual JSON -> checks -> report"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.0",
-    "openpyxl>=3.1",
-    "reportlab>=4.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pypdf>=4.0"]   # pypdf: text extraction in report tests
+dev = ["pytest>=8.0"]
 simulate = ["eppy>=0.5.63"]        # EnergyPlus IDF scripting
 ingest = ["ifcopenshell>=0.8"]     # IFC parsing
 ingest-cad = ["ezdxf>=1.1"]        # DXF parsing (DWG via external ODA File Converter)
 
+[tool.setuptools.packages.find]
+include = ["engine*", "costdb*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["test_mvp.py"]
 pythonpath = ["."]
+addopts = "--basetemp=.pytest-tmp"

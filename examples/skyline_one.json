@@ -10,13 +10,6 @@
     "wwr_percent": 32.0,
     "srr_percent": 0.0
   },
-  "extras": {
-    "lpd_w_m2": 9.84,
-    "unitary_ac_cop": 3.4,
-    "hvac_oversize_percent": 18.0,
-    "fan_w_per_cmh": 0.55,
-    "economizer_provided": 1
-  },
   "building_type": "office",
   "lighting": {
     "interior_lpd_w_m2": 9.84

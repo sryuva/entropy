@@ -26,6 +26,7 @@ def building_types() -> list[str]:
 def blank_template() -> dict:
     envelope = {f: None for f in BuildingEnvelope.model_fields}
     lighting = {f: None for f in BuildingLighting.model_fields}
+    identity = ["name", "city", "building_type", "compliance_level"]
     cities = sorted(load_zones()["cities"])
     return {
         "_instructions": [
@@ -41,7 +42,7 @@ def blank_template() -> dict:
             "Delete keys starting with _ before archiving; the pipeline "
             "ignores them.",
         ],
-        "_sources": {k: "" for k in [*envelope, *lighting]},
+        "_sources": {k: "" for k in [*identity, *envelope, *lighting]},
         "name": "",
         "city": "",
         "zone": None,
